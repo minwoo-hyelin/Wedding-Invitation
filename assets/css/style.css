@@ -526,9 +526,7 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .note .letter-text { color: var(--char); }
 
 /* ---------- 인사말: 금색 엠보싱(프레스) 액자 ---------- */
-.gframe { position: relative; margin: 0 -12px; padding: 25% 17% 30%; background: url(../img/gold-frame.webp) center / 100% 100% no-repeat; }
-.gframe .head { margin-bottom: 20px; }
-.gframe .head .en { font-size: 21px; }
+.gframe { position: relative; margin: 0 -12px; padding: 24% 17% 24%; min-height: calc(min(100vw, 480px) * 1.28); display: flex; align-items: center; justify-content: center; background: url(../img/gold-frame.webp) center / 100% 100% no-repeat; }
 .gframe .greet-body .lead { font-size: 14.5px; }
 .greet-body { color: var(--char); }
 .greet-body .lead { margin: 0 0 20px; }
