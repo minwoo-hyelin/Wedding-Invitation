@@ -85,8 +85,8 @@ window.WEDDING = {
 
   // 4. 부모님 손편지 (photos/letter-groom-parents.jpg 등으로 스캔본을 넣으세요)
   parentsLetters: [
-    { from: '신랑 부모님이 전하는 편지', image: 'assets/img/letter-groom-parents.webp', text: '' },
-    { from: '신부 부모님이 전하는 편지', image: 'assets/img/letter-bride-parents.webp', text: '' }
+    { from: '신랑 부모님이 전하는 편지', image: 'assets/img/letter-groom-parents.webp', text: '', seal: 'GROOM' },
+    { from: '신부 부모님이 전하는 편지', image: 'assets/img/letter-bride-parents.webp', text: '', seal: 'BRIDE' }
   ],
 
   // 5. 인터뷰 (사진 + 손글씨 스캔 + 선택: 글로 적은 문답)

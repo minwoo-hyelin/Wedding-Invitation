@@ -64,8 +64,8 @@ window.WeddingEditor = (function () {
       { k: 'closingBooth.photos.0', l: '인생네컷 사진 1', t: 'image' }, { k: 'closingBooth.photos.1', l: '인생네컷 사진 2', t: 'image' },
       { k: 'closingBooth.photos.2', l: '인생네컷 사진 3', t: 'image' }, { k: 'closingBooth.photos.3', l: '인생네컷 사진 4', t: 'image' },
       { k: 'closing', l: '감사 인사 문구', t: 'area', rows: 6 }] },
-    { title: '부모님 편지', fields: [{ k: 'parentsLetters', t: 'list', add: '편지 추가', tpl: { from: '', image: '', text: '' }, title: 'from', fields: [
-      { k: 'from', l: '제목', w: 1 }, { k: 'image', l: '손편지 스캔 이미지', t: 'image' }, { k: 'text', l: '글로 덧붙일 내용 (선택)', t: 'area' }] }] },
+    { title: '부모님 편지', fields: [{ k: 'parentsLetters', t: 'list', add: '편지 추가', tpl: { from: '', image: '', text: '', seal: '' }, title: 'from', fields: [
+      { k: 'from', l: '제목', w: 1 }, { k: 'seal', l: '실링왁스 글자 (예: GROOM / BRIDE)' }, { k: 'image', l: '손편지 스캔 이미지', t: 'image' }, { k: 'text', l: '글로 덧붙일 내용 (선택)', t: 'area' }] }] },
     { title: '인터뷰', fields: [{ k: 'interview', t: 'list', add: '인터뷰 추가', tpl: { label: '', photo: '', scan: '', qa: [] }, title: 'label', fields: [
       { k: 'label', l: '이름표 (신랑/신부)' }, { k: 'photo', l: '사진', t: 'image' }, { k: 'scan', l: '손글씨 스캔 이미지', t: 'image' },
       { k: 'qa', t: 'list', add: '질문 추가', tpl: { q: '', a: '' }, title: 'q', fields: [{ k: 'q', l: '질문', w: 1 }, { k: 'a', l: '답변', t: 'area' }] }] }] },

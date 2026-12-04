@@ -495,17 +495,34 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .map-svg .m-main { fill: var(--main); }
 .map-svg .m-light { fill: var(--ivory); }
 
-/* ---------- Save the Date: 버건디 레이스 테두리 배경 (달력·디데이 양식은 그대로) ---------- */
-.sec.lace-sec { --lace-side: 38px; padding: 108px calc(var(--lace-side) + 6px) 116px; background-color: var(--sub); overflow: hidden; }
-.sec.lace-sec > :not(.lf) { position: relative; z-index: 1; }
-.lace-sec .lf { position: absolute; z-index: 0; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(40,10,15,.25)); }
-.lace-sec .lf.t, .lace-sec .lf.b { left: 0; right: 0; height: 84px; background: url(../img/lace-h.svg) center top / 240px 84px repeat-x; }
-.lace-sec .lf.t { top: 0; }
-.lace-sec .lf.b { bottom: 0; transform: scaleY(-1); }
-.lace-sec .lf.l, .lace-sec .lf.r { top: 40px; bottom: 40px; width: var(--lace-side); background: url(../img/lace-v.svg) right center / var(--lace-side) calc(var(--lace-side) * 240 / 84) repeat-y; }
-.lace-sec .lf.l { left: 0; }
-.lace-sec .lf.r { right: 0; transform: scaleX(-1); }
-@media (min-width: 390px) { .sec.lace-sec { --lace-side: 48px; } }
-@media (min-width: 440px) { .sec.lace-sec { --lace-side: 58px; } }
+/* ---------- Save the Date: 버건디 레이스 테두리 배경 (보내주신 레이스 사진 그대로, 달력·디데이 양식 유지) ----------
+   화면 폭에 맞춰 사진과 같은 비율로 줄이므로 상하좌우 레이스 두께·촘촘함이 원본과 동일합니다.
+   세로로는 레이스를 거울처럼 이어 붙인 긴 액자를 섹션 길이에 맞춥니다(이음매 없음). */
+.sec.lace-sec { --u: calc(min(100vw, 480px) / 1008); position: relative; background: #e0dfdb;
+  padding: calc(var(--u) * 196 + 36px) calc(var(--u) * 176 + 2px) calc(var(--u) * 196 + 40px); }
+.sec.lace-sec::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  border-style: solid; border-width: calc(var(--u) * 196) calc(var(--u) * 164) calc(var(--u) * 196) calc(var(--u) * 176);
+  border-image: url(../img/lace-frame.webp) 196 164 196 176 fill / calc(var(--u) * 196) calc(var(--u) * 164) calc(var(--u) * 196) calc(var(--u) * 176) round stretch; }
+.sec.lace-sec > * { position: relative; z-index: 1; }
 .lace-sec .cal { padding-left: 8px; padding-right: 8px; }
 .lace-sec .dday { gap: 6px; }
+.lace-sec .doily { margin-left: -12px; margin-right: -12px; }
+.lace-sec .dday { margin-left: -12px; margin-right: -12px; }
+@media (max-width: 389px) { .lace-sec .cal { padding-left: 2px; padding-right: 2px; } .lace-sec .cal table { font-size: 13px; } .lace-sec .cal .wd svg { width: 34px; height: 33px; } }
+
+/* ---------- 부모님 편지: 버건디 바탕(다른 버건디 페이지와 같은 질감) + 하얀 질감 메모지 + 실링왁스 ---------- */
+.letters-sec .letter-title { color: var(--sub); font-size: 15px; margin: 0 0 46px; letter-spacing: .02em; }
+.note-wrap + .note-wrap { margin-top: 56px; }
+.note { position: relative; margin: 0 4px; padding: 80px 22px 28px; min-height: 520px;
+  background: #f2f0eb url(../img/paper-white.webp) 0 0 / 256px 256px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 14px 28px rgba(0,0,0,.38), 0 2px 6px rgba(0,0,0,.28); }
+.note-seal { position: absolute; left: 50%; top: -58px; width: 124px; height: 124px; transform: translateX(-50%) rotate(-4deg); z-index: 2; }
+.note-wrap:nth-child(2n) .note-seal { transform: translateX(-50%) rotate(5deg); }
+.note-seal svg { width: 100%; height: 100%; overflow: visible; display: block; }
+/* 손편지 스캔: 종이의 하얀 바탕은 메모지 질감과 섞이고 글씨만 보이도록 */
+.note .pic.note-scan { aspect-ratio: auto; min-height: 420px; border: 0; background: transparent; border-radius: 0; }
+.note .pic.note-scan img { position: relative; inset: auto; height: auto; object-fit: contain; mix-blend-mode: multiply; }
+.note .pic.note-scan.loaded { min-height: 0; background: transparent; }
+.note .pic.note-scan .ph { color: #8a8378; border: 1px dashed rgba(120,98,62,.35); border-radius: 8px; }
+.note .pic.note-scan.loaded .ph { display: none; }
+.note .letter-text { color: var(--char); }

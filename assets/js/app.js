@@ -211,13 +211,58 @@
   $('#parentsLine').innerHTML = [G, R].map(p =>
     `<p><b>${esc(p.father)} · ${esc(p.mother)}</b><small>의 ${esc(p.relation)}</small><b>${esc(p.name)}</b></p>`).join('');
 
-  /* ---------- 4. 부모님 편지 ---------- */
-  $('#letters').innerHTML = W.parentsLetters.map(l => `
-    <article class="card">
+  /* ---------- 4. 부모님 편지: 버건디 바탕 + 하얀 질감 메모지 + 실링왁스(GROOM / BRIDE) ---------- */
+  // 실링왁스: 밝기를 높이로 삼아 빛을 비추는 방식(오프닝 실링왁스와 같은 방법)으로 입체감을 냅니다.
+  function waxSeal(word, uid) {
+    const pts = [];
+    for (let i = 0; i < 120; i++) {
+      const t = i / 120 * Math.PI * 2;
+      const r = 86 + 3.2 * Math.sin(t * 7 + .6) + 2.2 * Math.sin(t * 11 + 2.1) + 1.4 * Math.sin(t * 17);
+      pts.push(`${(100 + r * Math.cos(t)).toFixed(1)} ${(100 + r * Math.sin(t)).toFixed(1)}`);
+    }
+    const dots = [], leaves = [];
+    for (let i = 0; i < 28; i++) {
+      const t = i / 28 * Math.PI * 2, x = 100 + 55 * Math.cos(t), y = 100 + 55 * Math.sin(t);
+      dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 2 ? 1.3 : 2.2}"/>`);
+      const a = t * 180 / Math.PI + 90;
+      if (i % 2 === 0) leaves.push(`<path transform="translate(${(100 + 61 * Math.cos(t + .11)).toFixed(1)} ${(100 + 61 * Math.sin(t + .11)).toFixed(1)}) rotate(${a.toFixed(0)})" d="M-4 0C-2-3 2-3 4 0C2 1.5-2 1.5-4 0Z"/>`);
+    }
+    const fs = word.length > 4 ? 30 : 34;
+    return `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><filter id="wl${uid}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="h0"/><feGaussianBlur in="h0" stdDeviation="1.3" result="h"/>
+        <feDiffuseLighting in="h" surfaceScale="8" diffuseConstant=".95" lighting-color="#fff" result="diff"><feDistantLight azimuth="235" elevation="48"/></feDiffuseLighting>
+        <feSpecularLighting in="h" surfaceScale="8" specularConstant="1.1" specularExponent="30" lighting-color="#f1bfc6" result="spec"><feDistantLight azimuth="235" elevation="55"/></feSpecularLighting>
+        <feFlood flood-color="#5a1a24" result="col"/><feComposite in="col" in2="SourceAlpha" operator="in" result="base"/>
+        <feBlend in="base" in2="diff" mode="multiply" result="lit"/><feComposite in="spec" in2="SourceAlpha" operator="in" result="sp"/>
+        <feComposite in="lit" in2="sp" operator="arithmetic" k1="0" k2="1" k3=".45" k4="0" result="o"/><feComposite in="o" in2="SourceAlpha" operator="in"/></filter>
+        <filter id="ws${uid}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+      <ellipse cx="103" cy="108" rx="84" ry="80" fill="#1a0507" opacity=".5" filter="url(#ws${uid})"/>
+      <g filter="url(#wl${uid})">
+        <path d="M${pts.join(' ')}Z" fill="#e8e8e8"/>
+        <circle cx="100" cy="100" r="72" fill="none" stroke="#fff" stroke-width="9"/>
+        <circle cx="100" cy="100" r="66" fill="#808080"/>
+        <circle cx="100" cy="100" r="64" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+        <g fill="#d4d4d4">${dots.join('')}${leaves.join('')}</g>
+        <circle cx="100" cy="100" r="49" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
+        <text x="100" y="${(100 + fs * .36).toFixed(1)}" text-anchor="middle" textLength="${word.length > 4 ? 86 : 72}" lengthAdjust="spacingAndGlyphs" font-family="'UnifrakturMaguntia','Old English Text MT',serif" font-size="${fs}" fill="#fff" stroke="#fff" stroke-width=".8">${esc(word)}</text>
+        <path d="M100 124l2 4.6 4.8.4-3.7 3 1.2 4.7-4.3-2.6-4.3 2.6 1.2-4.7-3.7-3 4.8-.4z" fill="#dcdcdc"/>
+        <path d="M84 129c-2 2-2 5 0 6 2-1 2-4 0-6zM116 129c-2 2-2 5 0 6 2-1 2-4 0-6z" fill="#d4d4d4"/>
+        <path d="M86 74q14-8 28 0M92 70q8-4 16 0" fill="none" stroke="#d4d4d4" stroke-width="1.6" stroke-linecap="round"/>
+      </g></svg>`;
+  }
+  $('#letters').innerHTML = W.parentsLetters.map((l, i) => {
+    const word = has(l.seal) ? String(l.seal).trim().toUpperCase() : (i === 0 ? 'GROOM' : 'BRIDE');
+    return `
+    <article class="note-wrap">
       <h3 class="letter-title">${esc(l.from)}</h3>
-      ${pic(l.image, '손글씨 편지 스캔 이미지', 'scan protect')}
-      ${has(l.text) ? `<p class="letter-text">${nl(l.text)}</p>` : ''}
-    </article>`).join('');
+      <div class="note">
+        <span class="note-seal">${waxSeal(word, i)}</span>
+        ${pic(l.image, '손글씨 편지 스캔 이미지\n(사진을 올리면 이 메모지 안에 들어갑니다)', 'note-scan protect')}
+        ${has(l.text) ? `<p class="letter-text">${nl(l.text)}</p>` : ''}
+      </div>
+    </article>`;
+  }).join('');
 
   /* ---------- 5. 인터뷰 ---------- */
   $('#interviews').innerHTML = W.interview.map(v => {
