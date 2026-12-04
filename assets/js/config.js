@@ -15,7 +15,7 @@ window.WEDDING = {
   style: {
     preset: 'burgundy',
     colors: { main: '#48161d', sub: '#e0ddd4', gold: '#B99A6A', char: '#34332F', heart: '#cec6bf' },
-    fonts: { en: 'courier', ko: 'nanummyeongjo', type: 'courier' },   // 영문은 모두 타자기 글꼴로 통일
+    fonts: { en: 'tagesschrift', ko: 'pretendard', type: 'tagesschrift' },   // 영문 Tagesschrift, 국문 프리텐다드(미디움·볼드·엑스트라볼드)
     reveal: true,                                  // 스크롤할 때 부드럽게 나타나기
     // 메인 화면 위치·크기 (관리자 편집기의 '위치 · 크기 조정'에서 슬라이더로 바꿀 수 있어요)
     layout: { heroTopY: 21, heroPhotoY: 33, heroPhotoH: 32, heroBottomY: 74.5, heroPhotoX: 50, heroPhotoFocusY: 50, heroPhotoZoom: 1, heroInfoGap: 0 }

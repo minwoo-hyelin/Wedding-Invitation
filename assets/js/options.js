@@ -31,6 +31,7 @@ window.WEDDING_OPTIONS = (function () {
 
   const fonts = {
     en: [
+      { id: 'tagesschrift', name: 'Tagesschrift (기본)', css: "'Tagesschrift', 'Courier Prime', serif", g: '' },
       { id: 'courier', name: 'Courier Prime (타자기, 기본)', css: "'Courier Prime', 'Courier New', monospace", g: 'Courier+Prime:wght@400;700' },
       { id: 'romantice', name: 'ROMANTICE (폰트 파일 필요, 없으면 Pinyon Script)', css: "'Romantice', 'Pinyon Script', cursive", g: 'Pinyon+Script' },
       { id: 'pinyon', name: 'Pinyon Script', css: "'Pinyon Script', cursive", g: 'Pinyon+Script' },
@@ -39,6 +40,7 @@ window.WEDDING_OPTIONS = (function () {
       { id: 'cormorant', name: 'Cormorant Garamond (클래식 세리프)', css: "'Cormorant Garamond', serif", g: 'Cormorant+Garamond:ital,wght@0,500;1,500' }
     ],
     ko: [
+      { id: 'pretendard', name: '프리텐다드 (기본)', css: "'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif", g: '' },
       { id: 'nanummyeongjo', name: '나눔명조', css: "'Nanum Myeongjo', serif", g: 'Nanum+Myeongjo:wght@400;700;800' },
       { id: 'gowunbatang', name: '고운바탕', css: "'Gowun Batang', serif", g: 'Gowun+Batang:wght@400;700' },
       { id: 'notoserif', name: 'Noto Serif KR', css: "'Noto Serif KR', serif", g: 'Noto+Serif+KR:wght@400;700' },
@@ -46,6 +48,7 @@ window.WEDDING_OPTIONS = (function () {
       { id: 'nanumgothic', name: '나눔고딕', css: "'Nanum Gothic', sans-serif", g: 'Nanum+Gothic:wght@400;700' }
     ],
     type: [
+      { id: 'tagesschrift', name: 'Tagesschrift', css: "'Tagesschrift', 'Courier Prime', serif", g: '' },
       { id: 'courier', name: 'Courier Prime (타자기)', css: "'Courier Prime', 'Courier New', monospace", g: 'Courier+Prime:wght@400;700' },
       { id: 'specialelite', name: 'Special Elite (빈티지 타자기)', css: "'Special Elite', 'Courier New', monospace", g: 'Special+Elite' },
       { id: 'cormorant', name: 'Cormorant Garamond', css: "'Cormorant Garamond', serif", g: 'Cormorant+Garamond:ital,wght@0,500;1,500' },
@@ -75,11 +78,11 @@ window.WEDDING_OPTIONS = (function () {
     set('--main', c.main); set('--sub', c.sub); set('--gold', c.gold); set('--char', c.char); set('--ivory', c.heart);
     const en = pick(fonts.en, f.en), ko = pick(fonts.ko, f.ko), ty = pick(fonts.type, f.type);
     r.setProperty('--en', en.css); r.setProperty('--ko', ko.css); r.setProperty('--type', ty.css);
-    const fam = [...new Set([en.g, ko.g, ty.g])].map(g => 'family=' + g).join('&');
+    const fam = [...new Set([en.g, ko.g, ty.g])].filter(Boolean).map(g => 'family=' + g).join('&');
     let link = doc.getElementById('font-dyn');
     if (!link) { link = doc.createElement('link'); link.id = 'font-dyn'; link.rel = 'stylesheet'; doc.head.appendChild(link); }
-    const href = `https://fonts.googleapis.com/css2?${fam}&display=swap`;
-    if (link.href !== href) link.href = href;
+    const href = fam ? `https://fonts.googleapis.com/css2?${fam}&display=swap` : '';
+    if (href && link.href !== href) link.href = href; else if (!href) link.removeAttribute('href');
     // 위치·크기 조정 (관리자 편집기의 슬라이더)
     const L = st.layout || {}, num = v => typeof v === 'number' && isFinite(v);
     [['--hero-top-y', L.heroTopY, '%'], ['--hero-bot-y', L.heroBottomY, '%'], ['--hero-photo-y', L.heroPhotoY, '%'], ['--hero-photo-h', L.heroPhotoH, '%'],

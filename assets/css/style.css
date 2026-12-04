@@ -21,7 +21,7 @@ TYPE    영문 ROMANTICE(파일 없으면 Pinyon Script) · 한글 나눔명조 
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-  margin: 0; font: 17px/1.8 var(--ko); color: var(--char); overflow-x: clip; word-break: keep-all;
+  margin: 0; font: 500 17px/1.8 var(--ko); color: var(--char); overflow-x: clip; word-break: keep-all;
   background: #d8d3c7 radial-gradient(rgba(91,13,29,.06) 1px, transparent 1.2px) 0 0/16px 16px;
   -webkit-tap-highlight-color: transparent;
 }
@@ -602,3 +602,9 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 
 /* 오시는 길 교통 안내 항목(지하철·버스·자가용·주차) 굵게 */
 .route h3, .route dt, .kv dt, .route .label { font-weight: 800; }
+
+/* 글꼴 굵기: 국문 프리텐다드 본문 미디움(500) · 강조 볼드(700) · 제목 엑스트라볼드(800) / 영문 Tagesschrift는 한 가지 굵기라 억지 굵게 처리 안 함 */
+b, strong, h3, summary { font-weight: 700; }
+.head h2 { font-weight: 800; }
+[style*="Tagesschrift"], .head .en, .en, .mc-title, .op-line1, .op-line2, .op-hint { font-synthesis: none; }
+.head .en, .mc-title { font-weight: 400; }
