@@ -350,7 +350,7 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .sec.alt { background: #ece9e2 url(../img/jq-ivory.webp) center top / 100% auto repeat-y; }
 .sec.dark, .foot { background: #3e1117 url(../img/jq-burgundy.webp) center top / 100% auto repeat-y; }
 /* 첫 메인 화면은 이전 버건디 그대로 (고운 입자 + 은은한 얼룩) */
-.hero { background-color: var(--main); background-image: var(--grain-light), var(--grain), var(--cloud-dark),
+.hero { background-color: #38030c; background-image: var(--grain-light), var(--grain), var(--cloud-dark),
     radial-gradient(110% 55% at 30% 0%, rgba(255,255,255,.07), rgba(255,255,255,0) 60%); }
 
 /* ---------- 페이지 전환 레이스: 밝은 배경에는 버건디 레이스, 버건디 배경에는 하얀 레이스 ---------- */
