@@ -25,6 +25,10 @@ window.WEDDING = {
   sections: {
     order: ['greeting', 'parents', 'interview', 'story', 'gallery', 'video', 'date', 'location', 'rsvp', 'account', 'guestbook', 'wreath', 'notice', 'snaps', 'closing'],
     hidden: [],
+    // 배경 톤: ivory(아이보리·화이트) | beige(베이지) | burgundy(버건디). 적지 않은 섹션은 아이보리·베이지 번갈아
+    tones: { greeting: 'beige', parents: 'burgundy', interview: 'ivory', story: 'beige', gallery: 'ivory', video: 'burgundy',
+             date: 'ivory', location: 'beige', rsvp: 'ivory', account: 'burgundy', guestbook: 'beige', wreath: 'ivory',
+             notice: 'burgundy', snaps: 'ivory', closing: 'burgundy' },
     titles: {}                                     // 예: { greeting: { en: 'Invitation', ko: '초대의 글' } }
   },
 

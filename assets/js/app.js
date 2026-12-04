@@ -738,7 +738,6 @@
   /* ---------- 17. 마무리 + 공유 ---------- */
   // 인생네컷 프레임
   const BO = W.closingBooth || {};
-  $('#boothTitle').textContent = BO.title || 'Thank you';
   $('#boothGrid').innerHTML = (BO.photos || ['', '', '', '']).slice(0, 4).map((src, i) => pic(src, `사진 ${i + 1}`)).join('');
   $('#boothDate').textContent = `${Y}.${String(M).padStart(2, '0')}.${String(D).padStart(2, '0')}`;
   $('#boothFoot').textContent = `${G.enName} & ${R.enName}`;
@@ -854,8 +853,13 @@
       const t = titles[id] || {};
       if (has(t.en)) $('.head .en', el).textContent = t.en;
       if (has(t.ko)) $('.head h2', el).textContent = t.ko;
-      if (el.hidden || el.classList.contains('dark')) return;
-      el.classList.toggle('alt', k % 2 === 1); el.classList.toggle('paper', k % 2 === 0); k++;
+      if (el.hidden) return;
+      const tone = (S.tones || {})[id] || (el.dataset.tone) || (k % 2 ? 'ivory' : 'beige');
+      if (!el.dataset.tone) el.dataset.tone = el.classList.contains('dark') ? 'burgundy' : '';
+      el.classList.toggle('dark', tone === 'burgundy');
+      el.classList.toggle('alt', tone === 'ivory');
+      el.classList.toggle('paper', tone === 'beige');
+      if (tone !== 'burgundy') k++;
     });
     // 페이지가 바뀌는 곳마다 레이스: 밝은 페이지에는 버건디 레이스, 버건디 페이지에는 하얀 레이스
     $$('.lace-div', wrap).forEach(x => x.remove());
@@ -864,10 +868,10 @@
     seq.forEach((el, i) => {
       if (i === 0) return;
       const prev = seq[i - 1];
-      if (el.classList.contains('lace-sec') || prev.classList.contains('lace-sec')) return;   // 레이스 액자 페이지는 자체 레이스 사용
+      if (el.classList.contains('lace-sec')) return;   // 레이스 액자 페이지는 자체 레이스 사용
       const d = document.createElement('i');
       // 위 페이지의 천이 아래로 이어지는 느낌: 위가 버건디면 버건디 레이스, 아이보리면 아이보리, 베이지면 베이지 레이스
-      const tone = (prev.classList.contains('dark') || prev.id === 'main') ? 'red' : prev.classList.contains('alt') ? 'ivory' : 'beige';
+      const tone = (prev.classList.contains('dark') || prev.id === 'main' || prev.classList.contains('lace-sec')) ? 'red' : prev.classList.contains('alt') ? 'ivory' : 'beige';
       d.className = 'lace-div ' + tone;
       d.setAttribute('aria-hidden', 'true');
       el.prepend(d); el.classList.add('has-lace-div');

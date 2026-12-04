@@ -526,7 +526,12 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .note .letter-text { color: var(--char); }
 
 /* ---------- 인사말: 금색 엠보싱(프레스) 액자 ---------- */
-.gframe { position: relative; margin: 0 -12px; padding: 24% 17% 24%; min-height: calc(min(100vw, 480px) * 1.28); display: flex; align-items: center; justify-content: center; background: url(../img/emboss-frame.webp) center / 100% 100% no-repeat; }
+.gframe { position: relative; margin: 0 -12px; padding: 24% 17% 24%; min-height: calc(min(100vw, 480px) * 1.28); display: flex; align-items: center; justify-content: center; }
+.gframe::before { content: ''; position: absolute; inset: 0; background: url(../img/emboss-frame.webp) center / 100% 100% no-repeat; pointer-events: none; }
+.gframe > * { position: relative; }
+.dark .gframe::before { opacity: .42; }
+.dark .gframe .greet-body, .dark .gframe .lead { color: var(--sub); }
+.closing .gframe .sign { color: var(--gold); margin-top: 22px; font-family: var(--en); }
 #greeting .head { margin-bottom: 0; }
 #greeting .gframe { margin-top: -14px; }
 .gframe .greet-body .lead { font-size: 14.5px; }
@@ -546,3 +551,19 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 /* Save the Date 달력 · 오시는 길 지도: 레이스 메모지(도일리) 없이 배경 위에 바로 */
 #date .doily, #location .doily { border: 0; border-image: none; padding: 0; background: none; filter: none; margin-left: 0; margin-right: 0; }
 #date .cal { padding: 8px 0; }
+
+/* 장식 문양: 아이보리·베이지 페이지는 그 페이지 설명 글씨색, 버건디 페이지는 금색 */
+.sec:not(.dark) .orn { color: var(--gold-ink); filter: none; }
+.sec.dark .orn { color: var(--gold); }
+/* 참석 여부 카드 제목 버건디 */
+.menu-card .mc-title, .menu-card .en.mc-title { color: var(--main) !important; }
+/* 인생네컷: 제목 없이, 사진 칸 크게, 버건디와 어울리는 차콜 */
+.booth { max-width: 440px; margin-left: -8px; margin-right: -8px; padding: 22px 26px 40px; background: #2e2a29;
+  box-shadow: 0 14px 28px rgba(20,4,8,.45), 0 0 0 1px rgba(185,154,106,.18) inset; }
+.booth-grid { gap: 7px; }
+.booth-grid .pic { aspect-ratio: 3/4; background-color: #3a3533; border-color: rgba(206,198,191,.28); }
+.booth-side { color: rgba(206,198,191,.62); }
+/* 버건디로 바뀐 페이지의 카드 글씨 */
+.sec.dark .acc summary { color: var(--main); }
+.sec.dark > .lead, .sec.dark > p { color: var(--sub); }
+.dark .gframe::before { opacity: 1; mix-blend-mode: overlay; }
