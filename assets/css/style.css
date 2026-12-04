@@ -494,3 +494,18 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .map-svg .m-b { font-size: 8.6px; font-weight: 700; }
 .map-svg .m-main { fill: var(--main); }
 .map-svg .m-light { fill: var(--ivory); }
+
+/* ---------- Save the Date: 버건디 레이스 테두리 배경 (달력·디데이 양식은 그대로) ---------- */
+.sec.lace-sec { --lace-side: 38px; padding: 108px calc(var(--lace-side) + 6px) 116px; background-color: var(--sub); overflow: hidden; }
+.sec.lace-sec > :not(.lf) { position: relative; z-index: 1; }
+.lace-sec .lf { position: absolute; z-index: 0; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(40,10,15,.25)); }
+.lace-sec .lf.t, .lace-sec .lf.b { left: 0; right: 0; height: 84px; background: url(../img/lace-h.svg) center top / 240px 84px repeat-x; }
+.lace-sec .lf.t { top: 0; }
+.lace-sec .lf.b { bottom: 0; transform: scaleY(-1); }
+.lace-sec .lf.l, .lace-sec .lf.r { top: 40px; bottom: 40px; width: var(--lace-side); background: url(../img/lace-v.svg) right center / var(--lace-side) calc(var(--lace-side) * 240 / 84) repeat-y; }
+.lace-sec .lf.l { left: 0; }
+.lace-sec .lf.r { right: 0; transform: scaleX(-1); }
+@media (min-width: 390px) { .sec.lace-sec { --lace-side: 48px; } }
+@media (min-width: 440px) { .sec.lace-sec { --lace-side: 58px; } }
+.lace-sec .cal { padding-left: 8px; padding-right: 8px; }
+.lace-sec .dday { gap: 6px; }
