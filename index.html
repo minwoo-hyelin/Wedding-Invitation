@@ -18,6 +18,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="assets/img/jq-env.webp" as="image">
 <link rel="preload" href="assets/fonts/ZEN-SERIF-TTF-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -31,14 +32,14 @@
     <div class="letter" id="letter" aria-hidden="true"></div>
     <div class="e-pocket">
 <svg class="env-svg portrait" viewBox="0 0 900 1800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect width="900" height="1800" fill="#cec6bf" filter="url(#paperTex)"/>
+  <rect width="900" height="1800" fill="url(#jqEnvP)"/>
   <path d="M0 1062L404 884M900 1004L496 884" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" fill="none" transform="translate(0 2)"/>
   <path d="M0 1062L404 884M900 1004L496 884" stroke="#6e5c4c" stroke-opacity=".22" stroke-width="1.6" fill="none"/>
   <rect width="900" height="1800" fill="url(#lightG)"/>
   <text class="op-hint" x="450.0" y="1130" text-anchor="middle"></text>
 </svg>
 <svg class="env-svg landscape" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect width="1600" height="1000" fill="#cec6bf" filter="url(#paperTex)"/>
+  <rect width="1600" height="1000" fill="url(#jqEnvL)"/>
   <path d="M0 760L700 520M1600 720L900 520" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" fill="none" transform="translate(0 2)"/>
   <path d="M0 760L700 520M1600 720L900 520" stroke="#6e5c4c" stroke-opacity=".22" stroke-width="1.6" fill="none"/>
   <rect width="1600" height="1000" fill="url(#lightG)"/>
@@ -48,7 +49,7 @@
     <div class="e-flap">
 <svg class="env-svg portrait" viewBox="0 0 900 1800" preserveAspectRatio="xMidYMid slice" data-tip="450 940" aria-hidden="true">
   <g filter="url(#flapShadow)">
-    <path d="M0 0H900V520L450 940L0 520Z" fill="#cec6bf" filter="url(#paperTex)"/>
+    <path d="M0 0H900V520L450 940L0 520Z" fill="url(#jqEnvP)"/>
     <path d="M0 0H900V520L450 940L0 520Z" fill="url(#lightG)"/>
     <path d="M0 520L450 940L900 520" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
   </g>
@@ -63,7 +64,7 @@
 </svg>
 <svg class="env-svg landscape" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" data-tip="800 560" aria-hidden="true">
   <g filter="url(#flapShadow)">
-    <path d="M0 0H1600V170L800 560L0 170Z" fill="#cec6bf" filter="url(#paperTex)"/>
+    <path d="M0 0H1600V170L800 560L0 170Z" fill="url(#jqEnvL)"/>
     <path d="M0 0H1600V170L800 560L0 170Z" fill="url(#lightG)"/>
     <path d="M0 170L800 560L1600 170" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
   </g>
@@ -80,6 +81,9 @@
     <span class="seal" id="seal"><svg viewBox="0 0 200 200" aria-hidden="true">
   <defs>
 
+  <!-- 봉투 종이: 청첩장 배경과 같은 자카드 무늬 (봉투 색으로 맞춤) -->
+  <pattern id="jqEnvP" patternUnits="userSpaceOnUse" width="900" height="3046"><image href="assets/img/jq-env.webp" width="900" height="3046" preserveAspectRatio="none"/></pattern>
+  <pattern id="jqEnvL" patternUnits="userSpaceOnUse" width="1600" height="5415"><image href="assets/img/jq-env.webp" width="1600" height="5415" preserveAspectRatio="none"/></pattern>
   <filter id="paperTex" x="0" y="0" width="100%" height="100%">
     <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="4" seed="3" result="n"/>
     <feColorMatrix in="n" values="0 0 0 0 .32  0 0 0 0 .27  0 0 0 0 .22  0 0 0 .55 -.22" result="sp0"/><feComposite in="sp0" in2="SourceAlpha" operator="in" result="speck"/>
