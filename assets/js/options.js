@@ -31,7 +31,7 @@ window.WEDDING_OPTIONS = (function () {
 
   const fonts = {
     en: [
-      { id: 'courier', name: 'Courier Prime (타자기, 기본)', css: "'Courier Prime', 'Courier New', monospace", g: 'Courier+Prime' },
+      { id: 'courier', name: 'Courier Prime (타자기, 기본)', css: "'Courier Prime', 'Courier New', monospace", g: 'Courier+Prime:wght@400;700' },
       { id: 'romantice', name: 'ROMANTICE (폰트 파일 필요, 없으면 Pinyon Script)', css: "'Romantice', 'Pinyon Script', cursive", g: 'Pinyon+Script' },
       { id: 'pinyon', name: 'Pinyon Script', css: "'Pinyon Script', cursive", g: 'Pinyon+Script' },
       { id: 'greatvibes', name: 'Great Vibes', css: "'Great Vibes', cursive", g: 'Great+Vibes' },
@@ -39,17 +39,17 @@ window.WEDDING_OPTIONS = (function () {
       { id: 'cormorant', name: 'Cormorant Garamond (클래식 세리프)', css: "'Cormorant Garamond', serif", g: 'Cormorant+Garamond:ital,wght@0,500;1,500' }
     ],
     ko: [
-      { id: 'nanummyeongjo', name: '나눔명조', css: "'Nanum Myeongjo', serif", g: 'Nanum+Myeongjo:wght@400;700' },
+      { id: 'nanummyeongjo', name: '나눔명조', css: "'Nanum Myeongjo', serif", g: 'Nanum+Myeongjo:wght@400;700;800' },
       { id: 'gowunbatang', name: '고운바탕', css: "'Gowun Batang', serif", g: 'Gowun+Batang:wght@400;700' },
       { id: 'notoserif', name: 'Noto Serif KR', css: "'Noto Serif KR', serif", g: 'Noto+Serif+KR:wght@400;700' },
       { id: 'gowundodum', name: '고운돋움', css: "'Gowun Dodum', sans-serif", g: 'Gowun+Dodum' },
       { id: 'nanumgothic', name: '나눔고딕', css: "'Nanum Gothic', sans-serif", g: 'Nanum+Gothic:wght@400;700' }
     ],
     type: [
-      { id: 'courier', name: 'Courier Prime (타자기)', css: "'Courier Prime', 'Courier New', monospace", g: 'Courier+Prime' },
+      { id: 'courier', name: 'Courier Prime (타자기)', css: "'Courier Prime', 'Courier New', monospace", g: 'Courier+Prime:wght@400;700' },
       { id: 'specialelite', name: 'Special Elite (빈티지 타자기)', css: "'Special Elite', 'Courier New', monospace", g: 'Special+Elite' },
       { id: 'cormorant', name: 'Cormorant Garamond', css: "'Cormorant Garamond', serif", g: 'Cormorant+Garamond:ital,wght@0,500;1,500' },
-      { id: 'nanummyeongjo', name: '나눔명조', css: "'Nanum Myeongjo', serif", g: 'Nanum+Myeongjo:wght@400;700' }
+      { id: 'nanummyeongjo', name: '나눔명조', css: "'Nanum Myeongjo', serif", g: 'Nanum+Myeongjo:wght@400;700;800' }
     ]
   };
 
