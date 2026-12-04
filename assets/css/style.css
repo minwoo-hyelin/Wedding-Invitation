@@ -587,8 +587,8 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .sec.dark .orn { filter: drop-shadow(-.6px -.6px 0 rgba(255,236,200,.55)) drop-shadow(1px 1.4px .8px rgba(0,0,0,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
 
 /* Save the Date 액자 아래: 액자 아래쪽 레이스를 거울처럼 뒤집어 이어 붙임 */
-.lace-div.frame { height: calc(min(100vw, 480px) * 196 / 1008); margin-top: -1px;
-  background: url(../img/lace-frame.webp) center top / 100% auto no-repeat; filter: none; }
+.lace-div.frame { height: calc(min(100vw, 480px) * 200 / 1008); margin-top: -1px;
+  background: url(../img/lace-strip-frame.webp) center top / 100% 100% no-repeat; filter: none; }
 .has-lace-div:has(> .lace-div.frame) { padding-top: calc(min(100vw, 480px) * 196 / 1008 + 44px) !important; }
 /* 메인: 민우 ♥ 혜린 */
 .names .amp.heart { color: var(--gold); font-family: var(--ko); font-size: 22px; margin: 0 12px; vertical-align: 2px; display: inline-block; }
@@ -599,3 +599,6 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .gbn-msg { margin: 0; font-size: 16px; line-height: 1.85; color: var(--char); white-space: pre-wrap; overflow-wrap: anywhere; }
 .gbn-by { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed rgba(120,98,62,.45); text-align: right; font-size: 15px; font-weight: 700; color: var(--main); }
 .sec.dark #gbNote, .sec.dark .small { color: rgba(226,219,210,.8); }
+
+/* 오시는 길 교통 안내 항목(지하철·버스·자가용·주차) 굵게 */
+.route h3, .route dt, .kv dt, .route .label { font-weight: 800; }
