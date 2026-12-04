@@ -432,28 +432,28 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 /* =========================================================
    참석 여부: 버건디 메뉴 카드 + 금색 아일렛 + 태슬
    ========================================================= */
-.menu-card { position: relative; margin: 0 auto 150px; max-width: 400px; color: var(--char); }
-.mc-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 22px rgba(40,10,15,.3)); }
+.menu-card { position: relative; margin: 0 auto 150px; max-width: 400px; color: var(--ivory); }
+.mc-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 22px rgba(40,10,15,.35)); }
 .mc-fill { fill: url(#mcPaper); }
-.mc-line { fill: none; stroke: var(--gold); stroke-width: 1; opacity: .9; }
+.mc-line { fill: none; stroke: var(--ivory); stroke-width: 1; opacity: .7; }
 .mc-in { position: relative; padding: 48px 32px 72px; text-align: center; }
-.mc-title { margin: 0; font-size: 28px; line-height: 1.15; color: var(--main); }
-.mc-intro { margin: 16px 0 24px; font-size: 15px; line-height: 1.9; color: var(--char); }
-.mc-intro .deadline { color: var(--main); }
-.menu-card .field > span, .menu-card .small, .menu-card .hint { color: var(--muted); }
-.menu-card .inp { background-color: rgba(255,255,255,.35); color: var(--char); border-color: rgba(72,22,29,.28); }
-.menu-card .inp::placeholder { color: rgba(52,51,47,.45); }
-.menu-card .inp:disabled { background-color: rgba(72,22,29,.05); color: rgba(52,51,47,.4); }
+.mc-title { margin: 0; font-size: 28px; line-height: 1.15; color: var(--ivory); font-weight: 700; }
+.mc-intro { margin: 16px 0 24px; font-size: 15px; line-height: 1.9; color: var(--ivory); opacity: .92; }
+.mc-intro .deadline { color: var(--ivory); }
+.menu-card .field > span, .menu-card .small, .menu-card .hint { color: rgba(226,219,210,.85); }
+.menu-card .inp { background-color: rgba(255,255,255,.06); color: #f2efe8; border-color: rgba(206,198,191,.45); }
+.menu-card .inp::placeholder { color: rgba(206,198,191,.5); }
+.menu-card .inp:disabled { background-color: rgba(206,198,191,.06); color: rgba(206,198,191,.45); }
 .menu-card select.inp option { color: var(--char); background: #f2efe8; }
-.menu-card .seg { background: rgba(255,255,255,.3); border-color: rgba(72,22,29,.28); }
-.menu-card .seg input:checked + label { background: var(--main); color: #f2efe8; }
-.menu-card .consent { background: rgba(72,22,29,.05); text-align: left; }
-.menu-card .consent summary, .menu-card .consent details p { color: var(--muted); }
-.menu-card .check input { accent-color: var(--main); }
-.menu-card .btn.solid { background: var(--main); color: #f2efe8; border-color: var(--main); }
-.menu-card .btn { color: var(--main); border-color: rgba(72,22,29,.45); }
-.menu-card .err { color: var(--err); }
-.menu-card .done-msg .en { color: var(--main); }
+.menu-card .seg { background: transparent; border-color: rgba(206,198,191,.45); }
+.menu-card .seg input:checked + label { background: #ece9e2; color: var(--main); }
+.menu-card .consent { background: rgba(206,198,191,.08); text-align: left; }
+.menu-card .consent summary, .menu-card .consent details p { color: rgba(226,219,210,.8); }
+.menu-card .check input { accent-color: var(--gold); }
+.menu-card .btn.solid { background: #ece9e2; color: var(--main); border-color: #ece9e2; }
+.menu-card .btn { color: #ece9e2; border-color: rgba(206,198,191,.6); }
+.menu-card .err { color: #f0b8b8; }
+.menu-card .done-msg .en { color: var(--ivory); }
 .menu-card .field { text-align: left; }
 .grommet { position: absolute; left: 50%; bottom: 26px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; z-index: 2;
   background: radial-gradient(circle, #1a0508 0 3.6px, transparent 4.2px), radial-gradient(circle at 35% 30%, #f1dcab, #B99A6A 55%, #6f5631);
@@ -556,7 +556,7 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .sec:not(.dark) .orn { color: var(--main); filter: none; }
 .sec.dark .orn { color: var(--gold); }
 /* 참석 여부 카드 제목 버건디 */
-.menu-card .mc-title, .menu-card .en.mc-title { color: var(--main) !important; }
+.menu-card .mc-title, .menu-card .en.mc-title { color: #ece9e2 !important; }
 /* 인생네컷: 제목 없이, 사진 칸 크게, 버건디와 어울리는 차콜 */
 .booth { max-width: 440px; margin-left: -8px; margin-right: -8px; padding: 22px 26px 40px; background: #2e2a29;
   box-shadow: 0 14px 28px rgba(20,4,8,.45), 0 0 0 1px rgba(185,154,106,.18) inset; }
@@ -585,3 +585,17 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 /* 장식 문양: 모든 페이지에서 엠보처럼 볼록하게 */
 .sec:not(.dark) .orn { filter: drop-shadow(-.7px -.7px 0 rgba(255,255,255,.9)) drop-shadow(.9px 1.3px .7px rgba(40,10,15,.45)) drop-shadow(0 2px 3px rgba(40,10,15,.18)); }
 .sec.dark .orn { filter: drop-shadow(-.6px -.6px 0 rgba(255,236,200,.55)) drop-shadow(1px 1.4px .8px rgba(0,0,0,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
+
+/* Save the Date 액자 아래: 액자 아래쪽 레이스를 거울처럼 뒤집어 이어 붙임 */
+.lace-div.frame { height: calc(min(100vw, 480px) * 196 / 1008); margin-top: -1px;
+  background: url(../img/lace-frame.webp) center top / 100% auto no-repeat; filter: none; }
+.has-lace-div:has(> .lace-div.frame) { padding-top: calc(min(100vw, 480px) * 196 / 1008 + 44px) !important; }
+/* 메인: 민우 ♥ 혜린 */
+.names .amp.heart { color: var(--gold); font-family: var(--ko); font-size: 22px; margin: 0 12px; vertical-align: 2px; display: inline-block; }
+/* 방명록: 안내사항과 같은 손 찢은 메모지 (내용 / 구분선 / 작성자) */
+.gb-list { display: grid; gap: 18px; margin-top: 28px; }
+.gbn-wrap { filter: drop-shadow(0 8px 12px rgba(20,4,8,.3)) drop-shadow(0 2px 3px rgba(20,4,8,.2)); }
+.gbn { padding: 26px 26px 20px; text-align: left; background: #e9e5dc url(../img/paper-ivory.webp) 0 0 / 353px auto; }
+.gbn-msg { margin: 0; font-size: 16px; line-height: 1.85; color: var(--char); white-space: pre-wrap; overflow-wrap: anywhere; }
+.gbn-by { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed rgba(120,98,62,.45); text-align: right; font-size: 15px; font-weight: 700; color: var(--main); }
+.sec.dark #gbNote, .sec.dark .small { color: rgba(226,219,210,.8); }

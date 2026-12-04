@@ -23,11 +23,11 @@ window.WEDDING = {
 
   // 섹션 순서 · 숨김 · 제목 바꾸기 (메인 화면은 항상 맨 위)
   sections: {
-    order: ['greeting', 'parents', 'interview', 'story', 'gallery', 'video', 'date', 'location', 'rsvp', 'account', 'guestbook', 'wreath', 'notice', 'snaps', 'closing'],
+    order: ['greeting', 'parents', 'interview', 'story', 'gallery', 'video', 'date', 'location', 'rsvp', 'guestbook', 'account', 'wreath', 'notice', 'snaps', 'closing'],
     hidden: [],
     // 배경 톤: ivory(아이보리·화이트) | beige(베이지) | burgundy(버건디). 적지 않은 섹션은 아이보리·베이지 번갈아
     tones: { greeting: 'beige', parents: 'burgundy', interview: 'ivory', story: 'beige', gallery: 'ivory', video: 'burgundy',
-             date: 'ivory', location: 'beige', rsvp: 'ivory', account: 'burgundy', guestbook: 'beige', wreath: 'ivory',
+             date: 'ivory', location: 'beige', rsvp: 'ivory', guestbook: 'burgundy', account: 'beige', wreath: 'ivory',
              notice: 'burgundy', snaps: 'ivory', closing: 'burgundy' },
     titles: {}                                     // 예: { greeting: { en: 'Invitation', ko: '초대의 글' } }
   },
@@ -127,7 +127,7 @@ window.WEDDING = {
 
   // 12. 참석 여부
   rsvp: {
-    cardTitle: 'Will you join us?',   // 참석 여부 카드 맨 위 영문 제목
+    cardTitle: 'Will You Join Us?',   // 참석 여부 카드 맨 위 영문 제목
     deadline: '',            // 예: '2027-04-03' (비워두면 마감 안내 문구 없음)
     maxCompanions: 5,        // 본인을 제외한 동반 인원 최대치
     intro: '동시예식으로 진행되어 좌석과 식사를 미리 준비하고자 합니다.\n참석 여부를 알려주시면 감사하겠습니다.'

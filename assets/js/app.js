@@ -200,7 +200,8 @@
   $('#heroTop').innerHTML = nl(H.topText);
   $('#heroBot').innerHTML = nl(H.bottomText);
   $('#heroPhoto').innerHTML = pic(H.photo, '메인 사진\n(가로)', '', false);
-  $('#heroNames').innerHTML = `${esc(G.name)}<span class="amp">&amp;</span>${esc(R.name)}`;
+  const given = n => { n = String(n || '').trim(); return n.length >= 3 ? n.slice(1) : n; };   // 성을 뺀 이름 (송민우 → 민우)
+  $('#heroNames').innerHTML = `${esc(given(G.name))}<span class="amp hrt">♥</span>${esc(given(R.name))}`;
   $('#heroEn').textContent = `${G.enName} & ${R.enName}`;
   $('#heroWhen').textContent = dateKo;
   $('#heroWhere').textContent = [V.name, V.hall].filter(has).join(' ');
@@ -539,6 +540,15 @@
 
   /* ---------- 11. 안내사항 ---------- */
   // 안내사항: 부모님 편지와 같은 종이를 가로로 길게, 가장자리는 손으로 찢은 듯 거칠게 + 장미 실링왁스
+  const deckleFor = sd => {
+    let seed = sd * 7919 + 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const pts = [], j = () => (rnd() * 1.1 + rnd() * 0.6).toFixed(2);
+    for (let x = 0; x <= 100; x += 2) pts.push(`${x}% ${j()}%`);
+    for (let y = 0; y <= 100; y += 4) pts.push(`calc(100% - ${(rnd() * 1.6).toFixed(2)}%) ${y}%`);
+    for (let x = 100; x >= 0; x -= 2) pts.push(`${x}% calc(100% - ${j()}%)`);
+    for (let y = 100; y >= 0; y -= 4) pts.push(`${(rnd() * 1.6).toFixed(2)}% ${y}%`);
+    return `polygon(${pts.join(',')})`;
+  };
   const deckle = (() => {
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const pts = [], j = () => (rnd() * 0.9 + rnd() * 0.5).toFixed(2);
@@ -657,7 +667,7 @@
   }
   const fmt = ms => { if (!ms) return ''; const k = new Date(ms + 9 * 36e5); return `${k.getUTCFullYear()}.${String(k.getUTCMonth() + 1).padStart(2, '0')}.${String(k.getUTCDate()).padStart(2, '0')}`; };
   function drawGb() {
-    gbList.innerHTML = gbAll.slice(0, gbShown).map(g => `<article class="gb-item"><header><b>${esc(g.name)}</b><span>${fmt(g.createdAt)}</span></header><p>${esc(g.message)}</p></article>`).join('')
+    gbList.innerHTML = gbAll.slice(0, gbShown).map((g, i) => `<div class="gbn-wrap"><article class="gbn" style="clip-path:${deckleFor(i + 3)}"><p class="gbn-msg">${esc(g.message)}</p><p class="gbn-by">${esc(g.name)}</p></article></div>`).join('')
       || '<p class="small center">첫 번째 축하 메시지를 남겨주세요.</p>';
     gbMore.hidden = gbAll.length <= gbShown && gbAll.length < gbFetched;
   }
@@ -871,7 +881,7 @@
       if (el.classList.contains('lace-sec')) return;   // 레이스 액자 페이지는 자체 레이스 사용
       const d = document.createElement('i');
       // 위 페이지의 천이 아래로 이어지는 느낌: 위가 버건디면 버건디 레이스, 아이보리면 아이보리, 베이지면 베이지 레이스
-      const tone = (prev.classList.contains('dark') || prev.id === 'main' || prev.classList.contains('lace-sec')) ? 'red' : prev.classList.contains('alt') ? 'ivory' : 'beige';
+      const tone = prev.classList.contains('lace-sec') ? 'red frame' : (prev.classList.contains('dark') || prev.id === 'main') ? 'red' : prev.classList.contains('alt') ? 'ivory' : 'beige';
       d.className = 'lace-div ' + tone;
       d.setAttribute('aria-hidden', 'true');
       el.prepend(d); el.classList.add('has-lace-div');
