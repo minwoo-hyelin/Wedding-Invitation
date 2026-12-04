@@ -357,9 +357,9 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .lace-div { position: absolute; left: 0; right: 0; top: 0; z-index: 3; pointer-events: none;
   height: calc(min(100vw, 480px) * 200 / 1008 * .82);
   background: url(../img/lace-strip-red.webp) center top / auto 100% repeat-x;
-  filter: drop-shadow(0 1.5px 1.5px rgba(40,10,15,.28)); }
-.lace-div.ivory { background-image: url(../img/lace-strip-ivory.webp); filter: drop-shadow(0 1.5px 1.5px rgba(30,10,10,.3)); }
-.lace-div.beige { background-image: url(../img/lace-strip-beige.webp); filter: drop-shadow(0 1.5px 1.5px rgba(30,10,10,.3)); }
+}
+.lace-div.ivory { background-image: url(../img/lace-strip-ivory.webp); }
+.lace-div.beige { background-image: url(../img/lace-strip-beige.webp); }
 .has-lace-div { padding-top: calc(min(100vw, 480px) * 200 / 1008 * .82 + 44px) !important; }
 
 /* 아이보리 도일리 레이스 카드 */
@@ -500,7 +500,7 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
   padding: calc(var(--u) * 196 + 36px) calc(var(--u) * 176 + 2px) calc(var(--u) * 196 + 40px); }
 .sec.lace-sec::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   border-style: solid; border-width: calc(var(--u) * 196) calc(var(--u) * 164) calc(var(--u) * 196) calc(var(--u) * 176);
-  border-image: url(../img/lace-frame.webp) 196 164 196 176 fill / calc(var(--u) * 196) calc(var(--u) * 164) calc(var(--u) * 196) calc(var(--u) * 176) round stretch; }
+  border-image: url(../img/lace-frame.webp) 163.3 136.7 163.3 146.7 fill / calc(var(--u) * 196) calc(var(--u) * 164) calc(var(--u) * 196) calc(var(--u) * 176) round stretch; }
 .sec.lace-sec > * { position: relative; z-index: 1; }
 .lace-sec .cal { padding-left: 8px; padding-right: 8px; }
 .lace-sec .dday { gap: 6px; }
@@ -529,7 +529,7 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .gframe { position: relative; margin: 0 -12px; padding: 24% 17% 24%; min-height: calc(min(100vw, 480px) * 1.28); display: flex; align-items: center; justify-content: center; }
 .gframe::before { content: ''; position: absolute; inset: 0; background: url(../img/emboss-frame.webp) center / 100% 100% no-repeat; pointer-events: none; }
 .gframe > * { position: relative; }
-.dark .gframe::before { opacity: .42; }
+
 .dark .gframe .greet-body, .dark .gframe .lead { color: var(--sub); }
 .closing .gframe .sign { color: var(--gold); margin-top: 22px; font-family: var(--en); }
 #greeting .head { margin-bottom: 0; }
@@ -566,7 +566,7 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 /* 버건디로 바뀐 페이지의 카드 글씨 */
 .sec.dark .acc summary { color: var(--main); }
 .sec.dark > .lead, .sec.dark > p { color: var(--sub); }
-.dark .gframe::before { opacity: 1; mix-blend-mode: overlay; }
+.dark .gframe::before { background-image: url(../img/emboss-frame-dark.webp); opacity: 1; mix-blend-mode: normal; }
 
 /* D-Day: Save the Date 배경색 그대로, 아이폰 글래스처럼 투명한 유리 */
 #date .dday div { position: relative; overflow: hidden;

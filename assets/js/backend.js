@@ -17,8 +17,13 @@
 
   const B = { mode: 'preview' };
 
+  const afterLoad = () => new Promise(r => {
+    const go = () => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 300));
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+  });
   B.ready = (async () => {
     if (!C.firebase || !C.firebase.apiKey) return;
+    await afterLoad();   // 첫 화면(오프닝)이 먼저 뜨도록 라이브러리는 나중에
     try {
       const app = await import(FB + 'firebase-app.js');
       B.fs = await import(FB + 'firebase-firestore.js');

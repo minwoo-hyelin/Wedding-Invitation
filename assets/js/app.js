@@ -62,10 +62,21 @@
       });
       if (d && d.settings) { previewInfo = { scrollY: +d.scrollY || 0, opening: !!d.opening }; return O.merge(base, d.settings); }
     }
-    try {
-      const s = await Promise.race([B.getConfig('site'), new Promise(r => setTimeout(() => r(null), 3500))]);
-      if (s && s.json) return O.merge(base, JSON.parse(s.json));
-    } catch (e) { /* 저장된 설정이 없거나 읽기 실패 → config.js 값 사용 */ }
+    // 관리자 편집기에서 저장한 설정: 이 기기에 저장된 것이 있으면 기다리지 않고 바로 시작하고, 최신 설정은 뒤에서 받아 다음 방문에 반영
+    const KEY = 'wedding-site-cache';
+    let cached = null; try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { /* 저장 불가 */ }
+    const fb = (base.backend || {}).firebase || {};
+    const remote = (async () => {
+      if (PREVIEW || !fb.apiKey || !fb.projectId) return null;
+      const r = await fetch(`https://firestore.googleapis.com/v1/projects/${fb.projectId}/databases/(default)/documents/config/site?key=${fb.apiKey}`, { cache: 'no-store' });
+      const j = r.ok ? await r.json() : null;
+      const v = j && j.fields && j.fields.json && j.fields.json.stringValue || '';
+      try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* 저장 불가 */ }
+      return v;
+    })().catch(() => null);
+    let json = cached;
+    if (cached === null) json = await Promise.race([remote, new Promise(r => setTimeout(() => r(null), 1200))]);
+    if (json) { try { return O.merge(base, JSON.parse(json)); } catch (e) { /* 잘못된 설정 → 기본값 */ } }
     return O.merge(base, {});
   }
   loadSettings().then(boot).catch(e => { console.error(e); boot(O.merge(window.WEDDING, {})); });
@@ -142,6 +153,10 @@
     const [tx, ty] = svg.dataset.tip.split(' ').map(Number);
     seal.style.left = `${m.a * tx + m.e - r.left}px`; seal.style.top = `${m.d * ty + m.f - r.top}px`;
     const size = Math.max(100, Math.min(140, m.a * 240)); seal.style.width = seal.style.height = `${size}px`;
+    // 'OPEN THE INVITATION'은 화면 비율과 상관없이 항상 실링왁스 바로 아래에
+    const pocket = $$('.e-pocket .env-svg').find(v => getComputedStyle(v).display !== 'none');
+    const hint = pocket && $('.op-hint', pocket);
+    if (hint) hint.setAttribute('y', (ty + (size / 2 + 34) / m.d).toFixed(1));
   }
   // 세로/가로 봉투 두 벌의 글씨를 동시에 타자 효과로
   async function typeText(els, text, speed) {
