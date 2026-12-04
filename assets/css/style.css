@@ -553,7 +553,7 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 #date .cal { padding: 8px 0; }
 
 /* 장식 문양: 아이보리·베이지 페이지는 그 페이지 설명 글씨색, 버건디 페이지는 금색 */
-.sec:not(.dark) .orn { color: var(--gold-ink); filter: none; }
+.sec:not(.dark) .orn { color: var(--main); filter: none; }
 .sec.dark .orn { color: var(--gold); }
 /* 참석 여부 카드 제목 버건디 */
 .menu-card .mc-title, .menu-card .en.mc-title { color: var(--main) !important; }
