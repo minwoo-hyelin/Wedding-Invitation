@@ -120,7 +120,7 @@
     audio.volume = W.bgm.volume ?? 0.5; audio.preload = 'auto';
     (async () => {
       for (const u of tries) {
-        try { const r = await fetch(u, { method: 'HEAD', cache: 'no-store' }); if (r.ok) { audio.src = u; return; } } catch (e) { /* 다음 후보 */ }
+        try { const r = await fetch(u, { method: 'HEAD', cache: 'no-store' }); if (r.ok) { audio.src = u; autoStart(); return; } } catch (e) { /* 다음 후보 */ }
       }
       bgmAvailable = false; bgmBtn.hidden = true;
     })();
@@ -136,8 +136,17 @@
     if (!bgmAvailable) return false;
     try { await audio.play(); setBgm(true); return true; } catch (e) { setBgm(false); return false; }
   }
+  // 자동 재생: 브라우저가 허용하면 바로, 아니면 화면을 처음 만지는 순간(봉투 터치·스크롤 터치·클릭) 바로 재생
+  // (iPhone·카카오톡 등은 첫 터치 전에는 소리 재생을 막기 때문에 첫 터치에 맞춰 시작합니다)
+  let userOff = false;
+  function autoStart() {
+    if (!bgmAvailable || userOff || bgmOn) return;
+    audio.play().then(() => { setBgm(true); bgmBtn.hidden = false; }).catch(() => {});
+  }
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(t =>
+    document.addEventListener(t, ev => { if (!ev.target.closest || !ev.target.closest('#bgmBtn')) autoStart(); }, { capture: true, passive: true }));
   bgmBtn.addEventListener('click', () => {
-    if (bgmOn) { audio.pause(); setBgm(false); } else playBgm();
+    if (bgmOn) { userOff = true; audio.pause(); setBgm(false); } else { userOff = false; playBgm(); }
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && bgmOn) audio.pause();

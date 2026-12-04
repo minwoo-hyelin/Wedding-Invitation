@@ -631,3 +631,9 @@ body { font-weight: 400; }
 .lb-bar { display: flex; justify-content: flex-end; }
 .lb-nav { display: grid; grid-template-columns: 44px 96px 44px; justify-content: center; align-items: center; gap: 12px; }
 .lb-nav .count { color: var(--gold); font-size: 15px; letter-spacing: .04em; text-align: center; min-width: 0; }
+
+/* 배경음악 버튼: 오른쪽 위 (끄기/켜기) */
+.bgm { top: calc(14px + env(safe-area-inset-top)); bottom: auto; width: 42px; height: 42px; z-index: 90;
+  background: rgba(255,253,248,.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.bgm svg { width: 18px; height: 18px; }
+.music-banner { padding-right: 64px; }
