@@ -30,6 +30,13 @@ async function copySite() {
     if (SKIP.has(name)) continue;
     await fs.cp(path.join(ROOT, name), path.join(OUT, name), { recursive: true });
   }
+  // 수정한 내용이 휴대폰에 바로 보이도록 CSS·JS 주소에 배포 시각을 붙임 (옛 파일 캐시 방지)
+  for (const page of ['index.html', 'admin.html']) {
+    const f = path.join(OUT, page); if (!(await exists(f))) continue;
+    const v = Date.now().toString(36);
+    const html = (await fs.readFile(f, 'utf8')).replace(/((?:href|src)="assets\/(?:css|js|fonts)\/[^"?]+\.(?:css|js))"/g, `$1?v=${v}"`);
+    await fs.writeFile(f, html);
+  }
 }
 
 const sortNatural = arr => arr.sort((a, b) => a.localeCompare(b, 'ko', { numeric: true, sensitivity: 'base' }));
