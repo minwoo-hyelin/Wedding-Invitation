@@ -836,5 +836,18 @@
       if (el.hidden || el.classList.contains('dark')) return;
       el.classList.toggle('alt', k % 2 === 1); el.classList.toggle('paper', k % 2 === 0); k++;
     });
+    // 페이지가 바뀌는 곳마다 레이스: 밝은 페이지에는 버건디 레이스, 버건디 페이지에는 하얀 레이스
+    $$('.lace-div', wrap).forEach(x => x.remove());
+    $$('.has-lace-div', wrap).forEach(x => x.classList.remove('has-lace-div'));
+    const seq = [$('#main'), ...order.map(id => document.getElementById(id))].filter(el => el && !el.hidden);
+    seq.forEach((el, i) => {
+      if (i === 0) return;
+      const prev = seq[i - 1];
+      if (el.classList.contains('lace-sec') || prev.classList.contains('lace-sec')) return;   // 레이스 액자 페이지는 자체 레이스 사용
+      const d = document.createElement('i');
+      d.className = 'lace-div' + (el.classList.contains('dark') ? ' white' : '');
+      d.setAttribute('aria-hidden', 'true');
+      el.prepend(d); el.classList.add('has-lace-div');
+    });
   }
 }
