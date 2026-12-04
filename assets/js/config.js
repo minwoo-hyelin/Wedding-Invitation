@@ -18,7 +18,7 @@ window.WEDDING = {
     fonts: { en: 'zenserif', ko: 'zenserif', type: 'zenserif' },   // 국문·영문 모두 젠 세리프
     reveal: true,                                  // 스크롤할 때 부드럽게 나타나기
     // 메인 화면 위치·크기 (관리자 편집기의 '위치 · 크기 조정'에서 슬라이더로 바꿀 수 있어요)
-    layout: { heroTopY: 21, heroPhotoY: 33, heroPhotoH: 32, heroBottomY: 74.5, heroPhotoX: 50, heroPhotoFocusY: 50, heroPhotoZoom: 1, heroInfoGap: 36 }
+    layout: { heroTopY: 21, heroPhotoY: 33, heroPhotoH: 32, heroBottomY: 74.5, heroPhotoX: 50, heroPhotoFocusY: 50, heroPhotoZoom: 1, heroInfoGap: 0 }
   },
 
   // 섹션 순서 · 숨김 · 제목 바꾸기 (메인 화면은 항상 맨 위)

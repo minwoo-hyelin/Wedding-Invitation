@@ -221,6 +221,18 @@
   $('#heroWhen').textContent = dateKo;
   $('#heroWhere').innerHTML = [V.name, V.hall].filter(has).map(esc).join('<br>');
   if (has(H.note)) $('#heroNote').innerHTML = nl(H.note); else $('#heroNote').remove();
+  // 휴대폰 첫 화면에는 이름까지만 보이고, 날짜·장소는 살짝 내려야 보이도록 (화면 높이에 맞춰 자동)
+  const heroInfo = $('.hero-info');
+  function fitHeroFold() {
+    heroInfo.style.paddingTop = '0px';
+    if (innerWidth > 600) return;
+    const whenTop = $('#heroWhen').getBoundingClientRect().top + scrollY;
+    const extra = Math.round(innerHeight + 12 - whenTop);
+    heroInfo.style.paddingTop = `${Math.max(0, Math.min(extra, 140))}px`;
+  }
+  fitHeroFold();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroFold);
+  let fitT; window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitHeroFold, 150); });
 
   /* ---------- 3. 인사말 ---------- */
   $('#greetText').innerHTML = nl(W.greeting);
