@@ -787,32 +787,51 @@
   const shareTitle = SH.title || `${G.name} ♥ ${R.name} 결혼합니다`;
   const shareDesc = SH.description || `${dateKo} · ${[V.name, V.hall].filter(has).join(' ')}`.trim();
   $('#shareLink').addEventListener('click', () => copy(pageUrl(), '청첩장 링크가 복사되었습니다'));
+  // 카카오톡 공유: SDK를 미리 불러두고(실패하면 다른 주소로 재시도), 누르는 순간 바로 공유 창을 엽니다
   let kakaoReady = null;
+  const KAKAO_SRC = ['https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js', 'https://developers.kakao.com/sdk/js/kakao.min.js'];
   function loadKakao() {
+    if (window.Kakao && window.Kakao.Share) { try { if (!Kakao.isInitialized()) Kakao.init(SH.kakaoKey); return Promise.resolve(Kakao); } catch (e) { return Promise.reject(e); } }
     if (kakaoReady) return kakaoReady;
     kakaoReady = new Promise((res, rej) => {
-      if (!has(SH.kakaoKey)) { rej(new Error('no key')); return; }
-      const s = document.createElement('script');
-      s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js';
-      s.onload = () => { try { if (!window.Kakao.isInitialized()) window.Kakao.init(SH.kakaoKey); res(window.Kakao); } catch (e) { rej(e); } };
-      s.onerror = () => rej(new Error('sdk')); document.head.appendChild(s);
+      if (!has(SH.kakaoKey)) { rej(new Error('no-key')); return; }
+      const tryLoad = i => {
+        const s = document.createElement('script');
+        s.src = KAKAO_SRC[i]; s.async = true;
+        s.onload = () => { try { if (!window.Kakao.isInitialized()) window.Kakao.init(SH.kakaoKey); res(window.Kakao); } catch (e) { rej(e); } };
+        s.onerror = () => (i + 1 < KAKAO_SRC.length ? tryLoad(i + 1) : rej(new Error('sdk-load')));
+        document.head.appendChild(s);
+      };
+      tryLoad(0);
     });
     kakaoReady.catch(() => { kakaoReady = null; });
     return kakaoReady;
   }
   if (has(SH.kakaoKey)) loadKakao().catch(() => {});
-  $('#shareKakao').addEventListener('click', async () => {
-    try {
-      const K = await loadKakao(), url = pageUrl();
-      K.Share.sendDefault({
-        objectType: 'feed',
-        content: { title: shareTitle, description: shareDesc, imageUrl: new URL(SH.image || 'assets/img/og.jpg', url).href, imageWidth: 1200, imageHeight: 630, link: { mobileWebUrl: url, webUrl: url } },
-        buttons: [{ title: '청첩장 보기', link: { mobileWebUrl: url, webUrl: url } }]
-      });
-    } catch (e) {
-      if (navigator.share) { try { await navigator.share({ title: shareTitle, text: shareDesc, url: pageUrl() }); return; } catch (x) { if (x && x.name === 'AbortError') return; } }
-      copy(pageUrl(), '카카오톡 공유를 사용할 수 없어 링크를 복사했습니다');
+  function kakaoSend(K) {
+    const url = pageUrl().split('?')[0];
+    const img = new URL(SH.image || 'assets/img/og.jpg', url).href;
+    const r = K.Share.sendDefault({
+      objectType: 'feed',
+      content: { title: shareTitle, description: shareDesc, imageUrl: img, imageWidth: 1200, imageHeight: 630, link: { mobileWebUrl: url, webUrl: url } },
+      buttons: [{ title: '청첩장 보기', link: { mobileWebUrl: url, webUrl: url } }]
+    });
+    if (r && typeof r.catch === 'function') r.catch(e => fallbackShare(e));
+  }
+  async function fallbackShare(e) {
+    const code = String((e && (e.code || e.message)) || e || '').slice(0, 40);
+    try { localStorage.setItem('wedding-share-error', `${new Date().toISOString()} ${code}`); } catch (x) { /* 저장 불가 */ }
+    console.warn('[wedding] 카카오톡 공유 실패', e);
+    if (navigator.share) { try { await navigator.share({ title: shareTitle, text: shareDesc, url: pageUrl() }); return; } catch (x) { if (x && x.name === 'AbortError') return; } }
+    copy(pageUrl(), `카카오톡 공유를 열지 못해 링크를 복사했습니다${code ? ` (${code})` : ''}`);
+  }
+  $('#shareKakao').addEventListener('click', () => {
+    // 이미 준비돼 있으면 기다리지 않고 바로(터치 직후) 공유 → 아이폰에서도 막히지 않음
+    if (window.Kakao && window.Kakao.Share && window.Kakao.isInitialized && window.Kakao.isInitialized()) {
+      try { kakaoSend(window.Kakao); } catch (e) { fallbackShare(e); }
+      return;
     }
+    loadKakao().then(K => kakaoSend(K)).catch(fallbackShare);
   });
 
   /* ---------- 스크롤 효과 1: 글씨만 아래에서 위로 올라오기 ---------- */
