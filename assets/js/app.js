@@ -376,11 +376,11 @@
       : Array.from({ length: W.gallery.placeholders || 6 }, () => ({ src: '', thumb: '' }));
     const n = photos.length, pad = i => String(i + 1).padStart(2, '0');
     mag.innerHTML = photos.map((p, i) => `
-      <figure data-i="${i}">${pic(p.thumb || p.src, '웨딩 사진 ' + (i + 1), '', i > 1)}
-        <figcaption><span class="en">No. ${pad(i)}</span><span>${pad(i)} / ${String(n).padStart(2, '0')}</span></figcaption></figure>`).join('');
+      <figure data-i="${i}">${pic(p.thumb || p.src, '웨딩 사진 ' + (i + 1), '', i > 1)}</figure>`).join('');
     bindPics(mag);
     grid.innerHTML = '';
     updateCount();
+    requestAnimationFrame(() => goTo(0, false));   // 첫 사진도 가운데에
     if (W.gallery.view === 'grid') {          // 바둑판 보기를 기본으로
       mag.hidden = true; $('.gal-ctrl').hidden = true; $('#gridToggle').parentElement.hidden = true;
       $('#gridToggle').click();
