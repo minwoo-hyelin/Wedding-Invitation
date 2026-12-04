@@ -1,0 +1,89 @@
+rules_version = '2';
+
+// =========================================================
+// 청첩장 데이터 보안 규칙
+// · 하객: 참석 여부·방명록·스냅 기록을 '쓰기'만 가능 (명단·연락처는 읽을 수 없음)
+// · 방명록: 누구나 읽기 가능 (config.js 의 guestbookPublic 과 맞춰 주세요)
+// · 관리자: config/admins 문서의 emails 목록에 있는 구글 계정만 읽기·삭제 가능
+// =========================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/config/admins)
+        && request.auth.token.email in get(/databases/$(database)/documents/config/admins).data.emails;
+    }
+    function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function num(v, min, max) { return v is int && v >= min && v <= max; }
+
+    // 관리자 목록: 관리자만 읽고 수정 (자기 자신은 목록에서 뺄 수 없음)
+    match /config/admins {
+      allow read: if isAdmin();
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['emails'])
+        && request.resource.data.emails is list
+        && request.resource.data.emails.size() >= 1
+        && request.resource.data.emails.size() <= 10
+        && request.auth.token.email in request.resource.data.emails;
+    }
+
+    // 청첩장 설정 (관리자 편집기에서 저장): 누구나 읽기, 관리자만 저장
+    match /config/site {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['json', 'updatedAt'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() < 500000
+        && request.resource.data.updatedAt is int;
+    }
+
+    // 참석 여부: 문서 ID = 성함+연락처의 해시 → 같은 사람이 두 번 제출하면 '수정'이 되어 거부됨(중복 방지)
+    match /rsvp/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['side', 'name', 'phone', 'attend', 'companions', 'meals', 'message', 'agree', 'createdAt'])
+        && request.resource.data.side in ['groom', 'bride']
+        && str(request.resource.data.name, 1, 20)
+        && request.resource.data.phone is string && request.resource.data.phone.matches('^0[0-9]{8,10}$')
+        && request.resource.data.attend in ['yes', 'no', 'maybe']
+        && num(request.resource.data.companions, 0, 10)
+        && num(request.resource.data.meals, 0, 11)
+        && request.resource.data.meals <= request.resource.data.companions + 1
+        && (request.resource.data.attend != 'no' || (request.resource.data.companions == 0 && request.resource.data.meals == 0))
+        && str(request.resource.data.message, 0, 300)
+        && request.resource.data.agree == true
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // 방명록
+    match /guestbook/{id} {
+      // 하객 화면은 한 번에 최대 100개까지만 불러오도록 제한 (무료 한도 보호). 관리자는 제한 없음
+      allow get: if true;
+      allow list: if request.query.limit <= 100 || isAdmin();
+      // 비공개로 바꾸려면 위 두 줄을 지우고: allow read: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['name', 'message', 'createdAt'])
+        && str(request.resource.data.name, 1, 20)
+        && str(request.resource.data.message, 1, 500)
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // 하객 스냅 기록 (사진 원본은 구글 드라이브에 저장)
+    match /snaps/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['uploader', 'name', 'fileId', 'url', 'createdAt'])
+        && str(request.resource.data.uploader, 1, 20)
+        && str(request.resource.data.name, 1, 60)
+        && str(request.resource.data.fileId, 1, 100)
+        && str(request.resource.data.url, 0, 300)
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+    }
+
+    // 그 밖의 모든 경로는 차단
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
