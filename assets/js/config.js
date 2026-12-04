@@ -23,7 +23,7 @@ window.WEDDING = {
 
   // 섹션 순서 · 숨김 · 제목 바꾸기 (메인 화면은 항상 맨 위)
   sections: {
-    order: ['greeting', 'parents', 'interview', 'story', 'gallery', 'video', 'date', 'location', 'notice', 'rsvp', 'account', 'guestbook', 'wreath', 'snaps', 'closing'],
+    order: ['greeting', 'parents', 'interview', 'story', 'gallery', 'video', 'date', 'location', 'rsvp', 'account', 'guestbook', 'wreath', 'notice', 'snaps', 'closing'],
     hidden: [],
     titles: {}                                     // 예: { greeting: { en: 'Invitation', ko: '초대의 글' } }
   },

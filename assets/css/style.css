@@ -348,14 +348,18 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 /* ---------- 배경: 아이보리 · 베이지 · 버건디 세 가지 자카드 질감 (보내주신 시안 질감) ---------- */
 .wrap, .sec.paper { background: #d2c9be url(../img/jq-beige.webp) center top / 100% auto repeat-y; }
 .sec.alt { background: #ece9e2 url(../img/jq-ivory.webp) center top / 100% auto repeat-y; }
-.hero, .sec.dark, .foot { background: #3e1117 url(../img/jq-burgundy.webp) center top / 100% auto repeat-y; }
+.sec.dark, .foot { background: #3e1117 url(../img/jq-burgundy.webp) center top / 100% auto repeat-y; }
+/* 첫 메인 화면은 이전 버건디 그대로 (고운 입자 + 은은한 얼룩) */
+.hero { background-color: var(--main); background-image: var(--grain-light), var(--grain), var(--cloud-dark),
+    radial-gradient(110% 55% at 30% 0%, rgba(255,255,255,.07), rgba(255,255,255,0) 60%); }
 
 /* ---------- 페이지 전환 레이스: 밝은 배경에는 버건디 레이스, 버건디 배경에는 하얀 레이스 ---------- */
 .lace-div { position: absolute; left: 0; right: 0; top: 0; z-index: 3; pointer-events: none;
   height: calc(min(100vw, 480px) * 200 / 1008 * .82);
   background: url(../img/lace-strip-red.webp) center top / auto 100% repeat-x;
   filter: drop-shadow(0 1.5px 1.5px rgba(40,10,15,.28)); }
-.lace-div.white { background-image: url(../img/lace-strip-white.webp); filter: drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35)); }
+.lace-div.ivory { background-image: url(../img/lace-strip-ivory.webp); filter: drop-shadow(0 1.5px 1.5px rgba(30,10,10,.3)); }
+.lace-div.beige { background-image: url(../img/lace-strip-beige.webp); filter: drop-shadow(0 1.5px 1.5px rgba(30,10,10,.3)); }
 .has-lace-div { padding-top: calc(min(100vw, 480px) * 200 / 1008 * .82 + 44px) !important; }
 
 /* 아이보리 도일리 레이스 카드 */
@@ -428,28 +432,28 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 /* =========================================================
    참석 여부: 버건디 메뉴 카드 + 금색 아일렛 + 태슬
    ========================================================= */
-.menu-card { position: relative; margin: 0 auto 150px; max-width: 400px; color: var(--ivory); }
-.mc-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 22px rgba(40,10,15,.35)); }
-.mc-fill { fill: var(--main); }
-.mc-line { fill: none; stroke: var(--ivory); stroke-width: 1; opacity: .75; }
+.menu-card { position: relative; margin: 0 auto 150px; max-width: 400px; color: var(--char); }
+.mc-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 22px rgba(40,10,15,.3)); }
+.mc-fill { fill: url(#mcPaper); }
+.mc-line { fill: none; stroke: var(--gold); stroke-width: 1; opacity: .9; }
 .mc-in { position: relative; padding: 48px 32px 72px; text-align: center; }
-.mc-title { margin: 0; font-size: 28px; line-height: 1.15; color: var(--ivory); }
-.mc-intro { margin: 16px 0 24px; font-size: 14px; line-height: 1.9; color: var(--ivory); opacity: .9; }
-.mc-intro .deadline { color: var(--ivory); }
-.menu-card .field > span, .menu-card .small, .menu-card .hint { color: rgba(206,198,191,.82); }
-.menu-card .inp { background-color: transparent; color: var(--ivory); border-color: rgba(206,198,191,.45); }
-.menu-card .inp::placeholder { color: rgba(206,198,191,.5); }
-.menu-card .inp:disabled { background-color: rgba(206,198,191,.06); color: rgba(206,198,191,.45); }
-.menu-card select.inp option { color: var(--char); background: var(--ivory); }
-.menu-card .seg { background: transparent; border-color: rgba(206,198,191,.45); }
-.menu-card .seg input:checked + label { background: var(--ivory); color: var(--main); }
-.menu-card .consent { background: rgba(206,198,191,.08); text-align: left; }
-.menu-card .consent summary, .menu-card .consent details p { color: rgba(206,198,191,.75); }
-.menu-card .check input { accent-color: var(--gold); }
-.menu-card .btn.solid { background: var(--ivory); color: var(--main); border-color: var(--ivory); }
-.menu-card .btn { color: var(--ivory); border-color: rgba(206,198,191,.6); }
-.menu-card .err { color: #f0b8b8; }
-.menu-card .done-msg .en { color: var(--ivory); }
+.mc-title { margin: 0; font-size: 28px; line-height: 1.15; color: var(--main); }
+.mc-intro { margin: 16px 0 24px; font-size: 14px; line-height: 1.9; color: var(--char); }
+.mc-intro .deadline { color: var(--main); }
+.menu-card .field > span, .menu-card .small, .menu-card .hint { color: var(--muted); }
+.menu-card .inp { background-color: rgba(255,255,255,.35); color: var(--char); border-color: rgba(72,22,29,.28); }
+.menu-card .inp::placeholder { color: rgba(52,51,47,.45); }
+.menu-card .inp:disabled { background-color: rgba(72,22,29,.05); color: rgba(52,51,47,.4); }
+.menu-card select.inp option { color: var(--char); background: #f2efe8; }
+.menu-card .seg { background: rgba(255,255,255,.3); border-color: rgba(72,22,29,.28); }
+.menu-card .seg input:checked + label { background: var(--main); color: #f2efe8; }
+.menu-card .consent { background: rgba(72,22,29,.05); text-align: left; }
+.menu-card .consent summary, .menu-card .consent details p { color: var(--muted); }
+.menu-card .check input { accent-color: var(--main); }
+.menu-card .btn.solid { background: var(--main); color: #f2efe8; border-color: var(--main); }
+.menu-card .btn { color: var(--main); border-color: rgba(72,22,29,.45); }
+.menu-card .err { color: var(--err); }
+.menu-card .done-msg .en { color: var(--main); }
 .menu-card .field { text-align: left; }
 .grommet { position: absolute; left: 50%; bottom: 26px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; z-index: 2;
   background: radial-gradient(circle, #1a0508 0 3.6px, transparent 4.2px), radial-gradient(circle at 35% 30%, #f1dcab, #B99A6A 55%, #6f5631);
@@ -492,7 +496,7 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 /* ---------- Save the Date: 버건디 레이스 테두리 배경 (보내주신 레이스 사진 그대로, 달력·디데이 양식 유지) ----------
    화면 폭에 맞춰 사진과 같은 비율로 줄이므로 상하좌우 레이스 두께·촘촘함이 원본과 동일합니다.
    세로로는 레이스를 거울처럼 이어 붙인 긴 액자를 섹션 길이에 맞춥니다(이음매 없음). */
-.sec.lace-sec { --u: calc(min(100vw, 480px) / 1008); position: relative; background: #e0dfdb;
+.sec.lace-sec { --u: calc(min(100vw, 480px) / 1008); position: relative; background: #ece9e2 url(../img/jq-ivory.webp) center top / 100% auto repeat-y;
   padding: calc(var(--u) * 196 + 36px) calc(var(--u) * 176 + 2px) calc(var(--u) * 196 + 40px); }
 .sec.lace-sec::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   border-style: solid; border-width: calc(var(--u) * 196) calc(var(--u) * 164) calc(var(--u) * 196) calc(var(--u) * 176);
@@ -520,3 +524,21 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .note .pic.note-scan .ph { color: #8a8378; border: 1px dashed rgba(120,98,62,.35); border-radius: 8px; }
 .note .pic.note-scan.loaded .ph { display: none; }
 .note .letter-text { color: var(--char); }
+
+/* ---------- 인사말: 금색 엠보싱(프레스) 액자 ---------- */
+.gframe { position: relative; margin: 0 -12px; padding: 25% 17% 30%; background: url(../img/gold-frame.webp) center / 100% 100% no-repeat; }
+.gframe .head { margin-bottom: 20px; }
+.gframe .head .en { font-size: 21px; }
+.gframe .greet-body .lead { font-size: 14.5px; }
+.greet-body { color: var(--char); }
+.greet-body .lead { margin: 0 0 20px; }
+
+/* ---------- 안내사항: 가로로 긴 손 찢은 메모지 + 장미 실링왁스 ---------- */
+.nnote-wrap { position: relative; margin: 64px 0 8px; filter: drop-shadow(0 10px 16px rgba(40,20,15,.28)) drop-shadow(0 2px 3px rgba(40,20,15,.22)); }
+.nnote { position: relative; padding: 70px 28px 34px; min-height: 230px; text-align: left;
+  background: #e9e5dc url(../img/paper-ivory.webp) 0 0 / 353px auto; }
+.nnote-seal { top: -50px; width: 112px; height: 112px; z-index: 3; }
+.nn-item + .nn-item { margin-top: 18px; padding-top: 18px; border-top: 1px dashed rgba(120,98,62,.35); }
+.nn-title { margin: 0; font-size: 16px; color: var(--main); }
+.nn-text { margin: 8px 0 0; font-size: 14.5px; line-height: 1.85; color: var(--char); }
+.gframe .parents-line p { font-size: 14px; }

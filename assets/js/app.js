@@ -213,6 +213,14 @@
 
   /* ---------- 4. 부모님 편지: 버건디 바탕 + 하얀 질감 메모지 + 실링왁스(GROOM / BRIDE) ---------- */
   // 실링왁스: 밝기를 높이로 삼아 빛을 비추는 방식(오프닝 실링왁스와 같은 방법)으로 입체감을 냅니다.
+  const ROSE = `<g fill="#e6e6e6" stroke="#e6e6e6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 66c-13 0-23 9-23 20 0 6 3 11 8 14 4 3 10 4 15 4s11-1 15-4c5-3 8-8 8-14 0-11-10-20-23-20z" fill="#bdbdbd" stroke-width="2"/>
+      <path d="M87 88c2-9 9-14 16-13 7 1 11 7 10 13M92 92c1-6 6-10 11-9 5 1 7 5 6 9M97 89c2-3 5-4 7-2" fill="none" stroke="#f4f4f4" stroke-width="2.6"/>
+      <path d="M79 84c-4 7-2 16 6 20M121 84c4 7 2 16-6 20M86 100c5 4 23 4 28 0" fill="none" stroke="#f4f4f4" stroke-width="2.4"/>
+      <path d="M100 104c0 12-2 24-7 36" fill="none" stroke-width="3"/>
+      <path d="M98 120c-10-6-21-5-26 2 8 5 19 4 26-2z" stroke-width="1.5"/><path d="M84 121l12-1" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>
+      <path d="M96 131c9-7 20-8 26-2-7 6-18 7-26 2z" stroke-width="1.5"/><path d="M110 130l-11 1" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>
+      <path d="M95 112l-5-3M97 126l5-2" fill="none" stroke-width="1.6"/></g>`;
   function waxSeal(word, uid) {
     const pts = [];
     for (let i = 0; i < 120; i++) {
@@ -245,10 +253,10 @@
         <circle cx="100" cy="100" r="64" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
         <g fill="#d4d4d4">${dots.join('')}${leaves.join('')}</g>
         <circle cx="100" cy="100" r="49" fill="none" stroke="#d0d0d0" stroke-width="1.6"/>
-        <text x="100" y="${(100 + fs * .36).toFixed(1)}" text-anchor="middle" textLength="${word.length > 4 ? 86 : 72}" lengthAdjust="spacingAndGlyphs" font-family="'UnifrakturMaguntia','Old English Text MT',serif" font-size="${fs}" fill="#fff" stroke="#fff" stroke-width=".8">${esc(word)}</text>
+        ${word === 'ROSE' ? ROSE : `<text x="100" y="${(100 + fs * .36).toFixed(1)}" text-anchor="middle" textLength="${word.length > 4 ? 86 : 72}" lengthAdjust="spacingAndGlyphs" font-family="'UnifrakturMaguntia','Old English Text MT',serif" font-size="${fs}" fill="#fff" stroke="#fff" stroke-width=".8">${esc(word)}</text>
         <path d="M100 124l2 4.6 4.8.4-3.7 3 1.2 4.7-4.3-2.6-4.3 2.6 1.2-4.7-3.7-3 4.8-.4z" fill="#dcdcdc"/>
         <path d="M84 129c-2 2-2 5 0 6 2-1 2-4 0-6zM116 129c-2 2-2 5 0 6 2-1 2-4 0-6z" fill="#d4d4d4"/>
-        <path d="M86 74q14-8 28 0M92 70q8-4 16 0" fill="none" stroke="#d4d4d4" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M86 74q14-8 28 0M92 70q8-4 16 0" fill="none" stroke="#d4d4d4" stroke-width="1.6" stroke-linecap="round"/>`}
       </g></svg>`;
   }
   $('#letters').innerHTML = W.parentsLetters.map((l, i) => {
@@ -530,7 +538,20 @@
   bindPics(document);
 
   /* ---------- 11. 안내사항 ---------- */
-  $('#notices').innerHTML = W.notices.map(n => `<article class="card"><h3 class="card-title">${esc(n.title)}</h3><p class="card-text">${nl(n.text)}</p></article>`).join('');
+  // 안내사항: 부모님 편지와 같은 종이를 가로로 길게, 가장자리는 손으로 찢은 듯 거칠게 + 장미 실링왁스
+  const deckle = (() => {
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const pts = [], j = () => (rnd() * 0.9 + rnd() * 0.5).toFixed(2);
+    for (let x = 0; x <= 100; x += 1.25) pts.push(`${x}% ${j()}%`);
+    for (let y = 0; y <= 100; y += 1.6) pts.push(`calc(100% - ${j()}%) ${y}%`);
+    for (let x = 100; x >= 0; x -= 1.25) pts.push(`${x}% calc(100% - ${j()}%)`);
+    for (let y = 100; y >= 0; y -= 1.6) pts.push(`${j()}% ${y}%`);
+    return `polygon(${pts.join(',')})`;
+  })();
+  $('#notices').innerHTML = `<div class="nnote-wrap"><span class="note-seal nnote-seal">${waxSeal('ROSE', 'n')}</span>
+    <article class="nnote" style="clip-path:${deckle}">
+      ${W.notices.map(n => `<div class="nn-item"><h3 class="nn-title">${esc(n.title)}</h3><p class="nn-text">${nl(n.text)}</p></div>`).join('')}
+    </article></div>`;
 
   /* ---------- 12. RSVP ---------- */
   const RS = W.rsvp || {}, RKEY = 'wedding-rsvp-done';
@@ -845,7 +866,9 @@
       const prev = seq[i - 1];
       if (el.classList.contains('lace-sec') || prev.classList.contains('lace-sec')) return;   // 레이스 액자 페이지는 자체 레이스 사용
       const d = document.createElement('i');
-      d.className = 'lace-div' + (el.classList.contains('dark') ? ' white' : '');
+      // 위 페이지의 천이 아래로 이어지는 느낌: 위가 버건디면 버건디 레이스, 아이보리면 아이보리, 베이지면 베이지 레이스
+      const tone = (prev.classList.contains('dark') || prev.id === 'main') ? 'red' : prev.classList.contains('alt') ? 'ivory' : 'beige';
+      d.className = 'lace-div ' + tone;
       d.setAttribute('aria-hidden', 'true');
       el.prepend(d); el.classList.add('has-lace-div');
     });

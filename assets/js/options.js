@@ -4,7 +4,7 @@
 window.WEDDING_OPTIONS = (function () {
   'use strict';
   const sections = [
-    { id: 'greeting', name: '인사말', en: 'We are Getting Married', ko: '초대합니다' },
+    { id: 'greeting', name: '인사말', en: 'We are Getting Married !', ko: '초대합니다' },
     { id: 'parents', name: '부모님 편지', en: 'What Our Parents Say', ko: '부모님의 편지' },
     { id: 'interview', name: '인터뷰', en: 'Interview', ko: '신랑 신부 인터뷰' },
     { id: 'story', name: '만나게 된 이야기', en: 'Our Story', ko: '우리가 만나게 된 이야기' },
@@ -12,11 +12,11 @@ window.WEDDING_OPTIONS = (function () {
     { id: 'video', name: '식전 영상', en: 'Our Film', ko: '식전 영상' },
     { id: 'date', name: '예식 일시·D-Day', en: 'Save the Date', ko: '예식 일시' },
     { id: 'location', name: '오시는 길', en: 'Location', ko: '오시는 길' },
-    { id: 'notice', name: '안내사항', en: 'Notice', ko: '안내사항' },
     { id: 'rsvp', name: '참석 여부', en: 'R.S.V.P.', ko: '참석 여부 전달' },
     { id: 'account', name: '마음 전하실 곳', en: 'With Heart', ko: '마음 전하실 곳' },
     { id: 'guestbook', name: '방명록', en: 'Guestbook', ko: '방명록' },
     { id: 'wreath', name: '화환', en: 'Flowers', ko: '화환 보내실 곳' },
+    { id: 'notice', name: '안내사항', en: 'Notice', ko: '안내사항' },
     { id: 'snaps', name: '하객 스냅', en: 'Guest Snap', ko: '하객 스냅 공유' },
     { id: 'closing', name: '마무리 인사', en: 'Thank You', ko: '감사합니다' }
   ];
