@@ -218,6 +218,15 @@
     }
   } else {
     window.addEventListener('resize', placeLace);
+    if (window.visualViewport) visualViewport.addEventListener('resize', placeLace);
+    if (window.ResizeObserver) new ResizeObserver(() => placeLace()).observe(opStage);
+    // 혹시 크기 변화 알림이 오지 않는 환경 대비: 봉투가 열리기 전까지 0.3초마다 위치 확인
+    let lastSz = '';
+    const sealWatch = setInterval(() => {
+      if (opened || !opening.isConnected) return clearInterval(sealWatch);
+      const r = opStage.getBoundingClientRect(), k = `${r.width}x${r.height}`;
+      if (k !== lastSz) { lastSz = k; placeLace(); }
+    }, 300);
     Promise.all([viewportStable, fontReady]).then(() => {
       placeLace();
       requestAnimationFrame(() => { placeLace(); opening.classList.add('ready'); setTimeout(intro, 200); });
@@ -239,16 +248,37 @@
   if (has(H.note)) $('#heroNote').innerHTML = nl(H.note); else $('#heroNote').remove();
   // 휴대폰 첫 화면에는 이름까지만 보이고, 날짜·장소는 살짝 내려야 보이도록 (화면 높이에 맞춰 자동)
   const heroInfo = $('.hero-info');
-  function fitHeroFold() {
+  // 휴대폰 첫 화면: 하트 + 이름(국문·영문)까지 다 보이고, 날짜는 스크롤해야 보이도록.
+  // 카카오톡·사파리는 스크롤할 때 주소창이 접히며 화면 높이가 바뀌므로, 주소창이 보일 때의 높이(100svh)를 기준으로 한 번만 계산합니다.
+  const svhProbe = document.createElement('div');
+  svhProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(svhProbe);
+  const heartBox = $('.heart-box', $('#main'));
+  let fitW = 0, fitH = 0;
+  function fitHeroFold(force) {
+    // 폭이 그대로이고 화면이 커지기만 했으면(주소창 접힘) 다시 계산하지 않음 → 스크롤해도 간격이 변하지 않음
+    if (!force && innerWidth === fitW && innerHeight >= fitH - 1) return;
+    fitW = innerWidth;
     heroInfo.style.paddingTop = '0px';
+    if (heartBox) { heartBox.style.width = ''; heartBox.style.marginLeft = ''; }
     if (innerWidth > 600) return;
-    const whenTop = $('#heroWhen').getBoundingClientRect().top + scrollY;
-    const extra = Math.round(innerHeight + 12 - whenTop);
+    const H = Math.min(svhProbe.getBoundingClientRect().height || innerHeight, innerHeight); fitH = H;
+    const top = el => el.getBoundingClientRect().top + scrollY;
+    // 이름 아래 끝이 첫 화면 안(아래 여백 18px)에 들어오도록 하트 크기를 줄임 (양옆으로 넘치는 모양은 유지)
+    if (heartBox) {
+      const W = innerWidth, hbH = heartBox.getBoundingClientRect().height;
+      const over = ($('#heroEn').getBoundingClientRect().bottom + scrollY) - (H - 18);
+      if (over > 0) {
+        const nh = Math.max(hbH - over, W * 0.9 * 390 / 400), nw = nh * 400 / 390;
+        heartBox.style.width = `${nw}px`; heartBox.style.marginLeft = `${(W - nw) / 2}px`;
+      }
+    }
+    const extra = Math.round(H + 12 - top($('#heroWhen')));
     heroInfo.style.paddingTop = `${Math.max(0, Math.min(extra, 140))}px`;
   }
-  fitHeroFold();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroFold);
-  let fitT; window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitHeroFold, 150); });
+  fitHeroFold(true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitHeroFold(true));
+  let fitT; window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => fitHeroFold(false), 150); });
 
   /* ---------- 3. 인사말 ---------- */
   $('#greetText').innerHTML = nl(W.greeting);
