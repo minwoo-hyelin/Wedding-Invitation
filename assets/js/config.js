@@ -98,11 +98,13 @@ window.WEDDING = {
   ],
 
   // 6. 만나게 된 이야기 (image 예: 'assets/img/story-1.webp')
+  // 사진: photos/story-1.jpg 처럼 넣으면 자동으로 들어갑니다. 한 이야기에 사진을 더 넣으려면 photos 에 줄마다 경로를 적으세요
+  //       (예: photos/story-1-2.jpg 를 올리고 'assets/img/story-1-2.webp')
   story: [
-    { date: '20○○. ○○', title: '첫 만남', text: '', image: '' },
-    { date: '20○○. ○○', title: '연인이 된 날', text: '', image: '' },
-    { date: '20○○. ○○', title: '프러포즈', text: '', image: '' },
-    { date: '20○○. ○○', title: '결혼을 결심한 순간', text: '', image: '' }
+    { date: '20○○. ○○', title: '첫 만남', text: '', image: 'assets/img/story-1.webp', photos: [] },
+    { date: '20○○. ○○', title: '연인이 된 날', text: '', image: 'assets/img/story-2.webp', photos: [] },
+    { date: '20○○. ○○', title: '프러포즈', text: '', image: 'assets/img/story-3.webp', photos: [] },
+    { date: '20○○. ○○', title: '결혼을 결심한 순간', text: '', image: 'assets/img/story-4.webp', photos: [] }
   ],
 
   // 7. 갤러리: photos/gallery 폴더에 사진을 넣으면 개수가 자동으로 계산됩니다 (최대 100장, 파일 이름 순서)
@@ -111,7 +113,7 @@ window.WEDDING = {
   // 8. 식전 영상: assets/video/main.mp4 파일을 넣거나, 유튜브 영상 ID를 적으세요 (유튜브가 우선)
   video: { src: 'assets/video/main.mp4', poster: 'assets/img/video-poster.webp', youtubeId: '' },
 
-  // 배경음악: assets/audio/bgm.mp4 파일을 넣으면 자동 재생됩니다 (mp3로 바꾸려면 경로도 함께 수정)
+  // 배경음악: assets/audio 폴더에 bgm.mp3 (또는 bgm.mp4, bgm.m4a)를 넣으면 봉투를 여는 순간 재생됩니다
   bgm: { enabled: true, src: 'assets/audio/bgm.mp4', volume: 0.5 },
 
   // 11. 안내사항

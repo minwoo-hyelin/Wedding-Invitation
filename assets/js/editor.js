@@ -69,8 +69,9 @@ window.WeddingEditor = (function () {
     { title: '인터뷰', fields: [{ k: 'interview', t: 'list', add: '인터뷰 추가', tpl: { label: '', photo: '', scan: '', qa: [] }, title: 'label', fields: [
       { k: 'label', l: '이름표 (신랑/신부)' }, { k: 'photo', l: '사진', t: 'image' }, { k: 'scan', l: '손글씨 스캔 이미지', t: 'image' },
       { k: 'qa', t: 'list', add: '질문 추가', tpl: { q: '', a: '' }, title: 'q', fields: [{ k: 'q', l: '질문', w: 1 }, { k: 'a', l: '답변', t: 'area' }] }] }] },
-    { title: '만나게 된 이야기', fields: [{ k: 'story', t: 'list', add: '이야기 추가', tpl: { date: '', title: '', text: '', image: '' }, title: 'title', fields: [
-      { k: 'date', l: '날짜 표기' }, { k: 'title', l: '제목' }, { k: 'text', l: '내용', t: 'area' }, { k: 'image', l: '사진 (선택)', t: 'image' }] }] },
+    { title: '만나게 된 이야기', fields: [{ k: 'story', t: 'list', add: '이야기 추가', tpl: { date: '', title: '', text: '', image: '', photos: [] }, title: 'title', fields: [
+      { k: 'date', l: '날짜 표기' }, { k: 'title', l: '제목' }, { k: 'text', l: '내용', t: 'area' }, { k: 'image', l: '대표 사진', t: 'image' },
+      { k: 'photos', l: '추가 사진 (한 줄에 하나씩, 예: assets/img/story-1-2.webp)', t: 'lines' }] }] },
     { title: '갤러리 · 영상 · 배경음악', fields: [
       { k: 'gallery.view', l: '갤러리 기본 보기', t: 'select', o: [['slide', '잡지처럼 옆으로 넘기기'], ['grid', '바둑판으로 모아보기']] },
       { k: 'gallery.placeholders', l: '사진이 없을 때 빈 칸 개수', t: 'number', min: 1, max: 12 },

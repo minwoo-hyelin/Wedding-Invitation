@@ -89,8 +89,18 @@
   const audio = $('#bgm'), bgmBtn = $('#bgmBtn');
   let bgmOn = false, bgmAvailable = !!(W.bgm && W.bgm.enabled !== false && has(W.bgm.src)) && !PREVIEW, resumeAfterVideo = false;
   if (bgmAvailable) {
-    audio.src = W.bgm.src; audio.volume = W.bgm.volume ?? 0.5;
-    audio.addEventListener('error', () => { bgmAvailable = false; bgmBtn.hidden = true; }, { once: true });
+    // bgm.mp4 가 없으면 같은 이름의 mp3 → m4a 순서로 찾아봅니다
+    const base = W.bgm.src.replace(/\.[a-z0-9]+$/i, '');
+    const tries = [W.bgm.src, ...['.mp3', '.m4a', '.mp4'].map(x => base + x)].filter((v, i, a) => a.indexOf(v) === i);
+    // 봉투를 누르기 전에 미리 있는 파일을 찾아 두어야 터치와 동시에 재생됩니다
+    audio.volume = W.bgm.volume ?? 0.5; audio.preload = 'auto';
+    (async () => {
+      for (const u of tries) {
+        try { const r = await fetch(u, { method: 'HEAD', cache: 'no-store' }); if (r.ok) { audio.src = u; return; } } catch (e) { /* 다음 후보 */ }
+      }
+      bgmAvailable = false; bgmBtn.hidden = true;
+    })();
+    audio.addEventListener('error', () => { if (audio.getAttribute('src')) { bgmAvailable = false; bgmBtn.hidden = true; } });
   }
   function setBgm(on) {
     bgmOn = on;
@@ -220,10 +230,16 @@
   }).join('');
 
   /* ---------- 6. 스토리 ---------- */
-  $('#timeline').innerHTML = W.story.map(s => `
+  // 대표 사진 + 추가 사진(여러 장). 사진 파일이 아직 없으면 빈 액자로 보입니다.
+  $('#timeline').innerHTML = (W.story || []).map((s, i) => {
+    const extra = (Array.isArray(s.photos) ? s.photos : String(s.photos || '').split('\n')).map(x => String(x).trim()).filter(Boolean);
+    const main = has(s.image) ? s.image : (extra.length ? '' : `assets/img/story-${i + 1}.webp`);
+    const shots = [main, ...extra].filter(Boolean);
+    return `
     <div class="tl"><i class="tl-dot" aria-hidden="true"><svg viewBox="0 0 400 390"><use href="#heart"/></svg></i><span class="d">${esc(s.date)}</span><h3>${esc(s.title)}</h3>
       ${has(s.text) ? `<p>${nl(s.text)}</p>` : '<p class="small">이야기를 입력해 주세요</p>'}
-      ${has(s.image) ? pic(s.image, s.title, 'protect') : ''}</div>`).join('') + '<i class="tl-line" aria-hidden="true"></i>';
+      ${shots.length ? `<div class="tl-pics n${Math.min(shots.length, 3)}">${shots.map((src, k) => pic(src, `${s.title || '이야기'}\n사진 ${k + 1}`, 'protect')).join('')}</div>` : ''}</div>`;
+  }).join('') + '<i class="tl-line" aria-hidden="true"></i>';
 
   /* ---------- 7. 갤러리 ---------- */
   const mag = $('#mag'), grid = $('#grid');
@@ -717,12 +733,23 @@
   $$('.rv').forEach(el => el.classList.add('in'));   // 섹션 전체는 고정, 글씨만 움직임
 
   /* ---------- 스크롤 효과 2: 우리의 이야기 — 선이 내려가며 동그라미가 버건디 하트로 ---------- */
-  const tlBox = $('#timeline'), tlLine = $('.tl-line', tlBox), tlDots = $$('.tl-dot', tlBox);
+  // 화면 기준선(높이 55%)이 지나가는 이야기의 하트만 버건디로 채워지고,
+  // 이미 지나온 하트는 같은 모양에서 골드로, 아직 오지 않은 하트는 테두리만 보입니다.
+  const tlBox = $('#timeline'), tlLine = $('.tl-line', tlBox), tlDots = $$('.tl-dot', tlBox), tlItems = $$('.tl', tlBox);
   function tlProgress() {
-    const r = tlBox.getBoundingClientRect(), mark = window.innerHeight * 0.6;
-    const y = Math.max(0, Math.min(r.height, mark - r.top));
+    const r = tlBox.getBoundingClientRect(), mark = window.innerHeight * 0.55;
+    const raw = mark - r.top, y = Math.max(0, Math.min(r.height, raw));
     tlLine.style.height = `${y}px`;
-    tlDots.forEach(d => d.classList.toggle('on', d.parentElement.offsetTop + d.offsetTop + 8 <= y));
+    let active = -1;
+    tlItems.forEach((it, i) => { if (it.offsetTop + 10 <= raw) active = i; });
+    if (active === tlItems.length - 1) {          // 마지막 이야기가 화면 위로 다 지나가면 모두 '지나온' 색
+      const last = tlItems[active];
+      if (raw > last.offsetTop + last.offsetHeight + 40) active = tlItems.length;
+    }
+    tlDots.forEach((d, i) => {
+      d.classList.toggle('on', i === active);
+      d.classList.toggle('past', i < active);
+    });
   }
   if (tlBox && tlLine) {
     let tlRaf;

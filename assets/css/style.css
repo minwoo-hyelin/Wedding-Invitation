@@ -157,20 +157,28 @@ a { color: inherit; }
 .qa dd { margin: 8px 0 0; font-size: 15px; }
 
 /* ---------- 6. 스토리 ---------- */
-.timeline { position: relative; text-align: left; padding-left: 32px; }
-.timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--gold); opacity: .5; }
-.tl { position: relative; padding-bottom: 40px; }
-.tl:last-child { padding-bottom: 0; }
-.tl-line { position: absolute; left: 7px; top: 8px; width: 2px; height: 0; margin-left: -.5px; background: var(--main); border-radius: 2px; pointer-events: none; }
-.tl-dot { position: absolute; left: -33px; top: 2px; z-index: 1; width: 18px; height: 18px; display: grid; place-items: center; }
-.tl-dot::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--sub); border: 1px solid var(--gold); box-shadow: 0 0 0 3px var(--sub); transition: transform .3s ease, opacity .3s ease; }
-.tl-dot svg { position: relative; width: 20px; height: 20px; fill: var(--main); transform: scale(0); transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
-.tl-dot.on::before { transform: scale(.4); opacity: 0; }
-.tl-dot.on svg { transform: scale(1); }
+.timeline { position: relative; text-align: left; padding-left: 40px; margin: 8px -8px 0; }
+.timeline::before { content: ''; position: absolute; left: 11px; top: 12px; bottom: 12px; width: 1px; background: var(--gold); opacity: .5; }
+.tl { position: relative; min-height: 58vh; padding-bottom: 72px; }
+.tl:last-child { min-height: 0; padding-bottom: 8px; }
+.tl-line { position: absolute; left: 11px; top: 12px; width: 2px; height: 0; margin-left: -.5px; background: var(--main); border-radius: 2px; pointer-events: none; }
+/* 하트: 대기(테두리만) → 현재(버건디로 채워짐) → 지나옴(같은 하트, 골드) */
+.tl-dot { position: absolute; left: -40px; top: 0; z-index: 1; width: 24px; height: 24px; display: grid; place-items: center; background: var(--sub); border-radius: 50%; }
+.sec.paper .tl-dot { background: var(--ivory); }
+.tl-dot svg { width: 22px; height: 22px; fill: transparent; stroke: var(--gold); stroke-width: 26; overflow: visible;
+  transition: fill .45s ease, stroke .45s ease, transform .5s cubic-bezier(.3,1.6,.5,1); }
+.tl-dot.on svg { fill: var(--main); stroke: var(--main); transform: scale(1.3); }
+.tl-dot.past svg { fill: var(--gold); stroke: var(--gold); transform: scale(1); }
 .tl .d { font-family: var(--en); font-size: 16px; color: var(--gold); line-height: 1.2; }
-.tl h3 { margin: 8px 0 0; font-size: 17px; color: var(--main); }
-.tl p { margin: 8px 0 0; font-size: 15px; }
-.tl .pic { aspect-ratio: 4/3; margin-top: 16px; }
+.tl h3 { margin: 10px 0 0; font-size: 19px; color: var(--main); }
+.tl p { margin: 10px 0 0; font-size: 15px; line-height: 1.9; }
+.tl-pics { display: grid; gap: 8px; margin-top: 20px; }
+.tl-pics .pic { aspect-ratio: 4/5; margin: 0; }
+.tl-pics.n2 { grid-template-columns: 1fr 1fr; }
+.tl-pics.n2 .pic { aspect-ratio: 3/4; }
+.tl-pics.n3 { grid-template-columns: 1fr 1fr; }
+.tl-pics.n3 .pic:first-child { grid-column: 1 / -1; aspect-ratio: 4/3; }
+.tl-pics.n3 .pic:not(:first-child) { aspect-ratio: 1; }
 
 /* ---------- 7. 갤러리 ---------- */
 .mag { position: relative; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
@@ -396,7 +404,7 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rv, .tx { opacity: 1; transform: none; transition: none; }
-  .tl-dot svg, .tl-dot::before { transition: none; }
+  .tl-dot svg { transition: none; }
   .e-pocket, .e-flap, .seal, .letter, .opening { transition-duration: .01s !important; transition-delay: 0s !important; }
   .op-hint.on, .caret { animation: none; }
 }

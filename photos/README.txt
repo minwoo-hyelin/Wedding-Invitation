@@ -10,6 +10,7 @@ interview-bride.jpg             신부 사진 (인터뷰)
 interview-groom-letter.jpg      신랑 손글씨 인터뷰 스캔
 interview-bride-letter.jpg      신부 손글씨 인터뷰 스캔
 video-poster.jpg                식전 영상 시작 전 표시 이미지
-story-1.jpg, story-2.jpg ...    만나게 된 이야기 사진 (config.js 의 image 에 'assets/img/story-1.webp' 처럼 적기)
+story-1.jpg ~ story-4.jpg       우리의 이야기 대표 사진 (이야기 순서대로, 넣기만 하면 자동 적용)
+story-1-2.jpg, story-1-3.jpg    이야기에 사진을 더 넣을 때 (관리자 편집 > 만나게 된 이야기 > 추가 사진에 'assets/img/story-1-2.webp' 적기)
 gallery/ 폴더                   갤러리 사진 (파일 이름 순서대로, 최대 100장, 개수 자동 계산)
 closing-1.jpg ~ closing-4.jpg       마무리 인사 인생네컷 사진 4장 (세로 4:5 권장)
