@@ -542,3 +542,7 @@ textarea.inp { min-height: 112px; resize: vertical; line-height: 1.7; }
 .nn-title { margin: 0; font-size: 16px; color: var(--main); }
 .nn-text { margin: 8px 0 0; font-size: 14.5px; line-height: 1.85; color: var(--char); }
 .gframe .parents-line p { font-size: 14px; }
+
+/* Save the Date 달력 · 오시는 길 지도: 레이스 메모지(도일리) 없이 배경 위에 바로 */
+#date .doily, #location .doily { border: 0; border-image: none; padding: 0; background: none; filter: none; margin-left: 0; margin-right: 0; }
+#date .cal { padding: 8px 0; }
