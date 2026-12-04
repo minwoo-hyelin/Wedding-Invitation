@@ -608,3 +608,7 @@ b, strong, h3, summary { font-weight: 700; }
 .head h2 { font-weight: 800; }
 [style*="Tagesschrift"], .head .en, .en, .mc-title, .op-line1, .op-line2, .op-hint { font-synthesis: none; }
 .head .en, .mc-title { font-weight: 400; }
+
+/* 젠 세리프: 한 가지 굵기 → 본문은 기본, 페이지 제목(영문·국문)만 굵게 */
+body { font-weight: 400; }
+.head .en, .head h2, .mc-title { font-weight: 700; font-synthesis: weight; }

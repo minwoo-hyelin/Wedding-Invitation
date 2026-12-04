@@ -8,3 +8,5 @@
 @font-face { font-family: 'Pretendard'; font-weight: 500; font-display: swap; src: local('Pretendard Medium'), url(./Pretendard-Medium.subset.woff2) format('woff2'); }
 @font-face { font-family: 'Pretendard'; font-weight: 700; font-display: swap; src: local('Pretendard Bold'), url(./Pretendard-Bold.subset.woff2) format('woff2'); }
 @font-face { font-family: 'Pretendard'; font-weight: 800; font-display: swap; src: local('Pretendard ExtraBold'), url(./Pretendard-ExtraBold.subset.woff2) format('woff2'); }
+/* ZEN SERIF (OA Entertainment, 무료 배포) — 사용 조건상 형식 변환·수정 금지라 원본 TTF 그대로 사용 */
+@font-face { font-family: 'ZEN SERIF'; font-weight: 400; font-display: swap; src: local('ZEN SERIF TTF'), url(./ZEN-SERIF-TTF-Regular.ttf) format('truetype'); }
