@@ -219,7 +219,7 @@
   $('#heroNames').innerHTML = `${esc(given(G.name))}<span class="amp hrt">♥</span>${esc(given(R.name))}`;
   $('#heroEn').textContent = `${G.enName} & ${R.enName}`;
   $('#heroWhen').textContent = dateKo;
-  $('#heroWhere').textContent = [V.name, V.hall].filter(has).join(' ');
+  $('#heroWhere').innerHTML = [V.name, V.hall].filter(has).map(esc).join('<br>');
   if (has(H.note)) $('#heroNote').innerHTML = nl(H.note); else $('#heroNote').remove();
 
   /* ---------- 3. 인사말 ---------- */
@@ -450,7 +450,7 @@
   } else vb.classList.add('empty');
 
   /* ---------- 9. 달력 + D-Day ---------- */
-  $('#dateText').innerHTML = `${esc(dateKo)}<br>${esc([V.name, V.hall].filter(has).join(' '))}`;
+  $('#dateText').innerHTML = `${esc(dateKo)}<br>${[V.name, V.hall].filter(has).map(esc).join('<br>')}`;
   (function calendar() {
     const first = new Date(Date.UTC(Y, M - 1, 1)).getUTCDay(), days = new Date(Date.UTC(Y, M, 0)).getUTCDate();
     const cells = Array(first).fill('').concat(Array.from({ length: days }, (_, i) => i + 1));
@@ -493,7 +493,7 @@
     box.insertAdjacentHTML('beforeend', `<div class="map-fallback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 6 12 6.3 12.3.4.4 1 .4 1.4 0C13 21 19 14.2 19 9c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><b>${esc(V.name)}</b><span>${esc(V.address)}</span><span>이 화면에서는 지도를 불러올 수 없어 아래 지도 앱 버튼을 이용해 주세요.</span></div>`);
   };
   document.addEventListener('securitypolicyviolation', e => { if (/google/.test(e.blockedURI || '')) mapFallback(); });
-  const MAP_SVG = `<svg class="map-svg" viewBox="34 8 262 272" role="img" aria-label="메리빌리아 더 프레스티지 약도: 수원역 2·3번 출구에서 롯데몰 앞을 지나 도보 8분">
+  const MAP_SVG = `<svg class="map-svg" viewBox="34 8 262 272" role="img" aria-label="메리빌리아 더 프레스티지 2층 가든홀 약도: 수원역 2·3번 출구에서 롯데몰 앞을 지나 도보 8분">
   <defs><marker id="mapArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--main)"/></marker></defs>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <g stroke="#a99d8f" stroke-width="9">
@@ -533,12 +533,12 @@
   <path d="M242 180L222 232" style="stroke:var(--main)" stroke-width="1.4"/>
   <rect x="140" y="231" width="132" height="42" rx="4" style="fill:var(--main)"/>
   <text x="206" y="248" class="m-b m-light" text-anchor="middle">메리빌리아 더 프레스티지</text>
-  <text x="206" y="263" class="m-s m-light" text-anchor="middle">경기도 수원시 권선구 세화로 116</text>
+  <text x="206" y="263" class="m-s m-light" text-anchor="middle">${esc([V.hall, '세화로 116'].filter(has).join(' · '))}</text>
 </svg>`;
   $('#mapPic').innerHTML = (V.mapDrawn !== false ? `<div class="doily map-frame"><div class="map-drawn">${MAP_SVG}</div></div>` : '') + (V.mapEmbed === true && has(mapQ)
     ? `<div class="doily map-frame"><div class="map-embed"><span class="ph">지도를 불러오는 중입니다</span><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(mapQ)}&z=16&hl=ko&output=embed" title="예식장 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>`
     : '') + (has(V.mapImage) ? pic(V.mapImage, '약도 이미지', (V.mapEmbed === true || V.mapDrawn !== false) ? 'map optional' : 'map') : '');
-  $('#venueName').textContent = [V.name, V.hall].filter(has).join(' ');
+  $('#venueName').innerHTML = [V.name, V.hall].filter(has).map(esc).join('<br>');
   $('#venueAddr').textContent = V.address + (has(V.tel) ? ` · ${V.tel}` : '');
   const q = encodeURIComponent((V.name || V.address).replace(/\s+/g, ''));
   const kakao = V.links.kakao || (has(V.lat) && has(V.lng) ? `https://map.kakao.com/link/map/${q},${V.lat},${V.lng}` : `https://map.kakao.com/link/search/${q}`);
@@ -773,7 +773,7 @@
   const SH = W.share || {};
   const pageUrl = () => location.href.split('#')[0];
   const shareTitle = SH.title || `${G.name} ♥ ${R.name} 결혼합니다`;
-  const shareDesc = SH.description || `${dateKo} ${V.name || ''}`.trim();
+  const shareDesc = SH.description || `${dateKo} · ${[V.name, V.hall].filter(has).join(' ')}`.trim();
   $('#shareLink').addEventListener('click', () => copy(pageUrl(), '청첩장 링크가 복사되었습니다'));
   let kakaoReady = null;
   function loadKakao() {
