@@ -16,6 +16,19 @@
     del(k) { try { localStorage.removeItem(k); } catch (e) { /* 무시 */ } }
   };
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 앱 내 브라우저(카카오톡 등)는 열리는 동안 화면 크기가 계속 바뀝니다 → 크기가 0.25초간 그대로일 때까지 기다림 (최대 1.6초)
+  const viewportStable = new Promise(res => {
+    const t0 = Date.now(); let w = innerWidth, h = innerHeight, same = Date.now();
+    (function tick() {
+      if (innerWidth !== w || innerHeight !== h) { w = innerWidth; h = innerHeight; same = Date.now(); }
+      if (Date.now() - same >= 250 || Date.now() - t0 >= 1600) return res();
+      setTimeout(tick, 50);
+    })();
+  });
+  const fontReady = Promise.race([
+    (document.fonts && document.fonts.load) ? Promise.all(['26px "ZEN SERIF"', '52px "ZEN SERIF"'].map(f => document.fonts.load(f))).catch(() => {}) : Promise.resolve(),
+    new Promise(r => setTimeout(r, 1500))
+  ]);
 
   /* ---------- 공통 도우미 ---------- */
   let toastT;
@@ -204,8 +217,11 @@
       document.addEventListener('pointerdown', first, { once: true, capture: true });
     }
   } else {
-    placeLace(); window.addEventListener('resize', placeLace);
-    intro();
+    window.addEventListener('resize', placeLace);
+    Promise.all([viewportStable, fontReady]).then(() => {
+      placeLace();
+      requestAnimationFrame(() => { placeLace(); opening.classList.add('ready'); setTimeout(intro, 200); });
+    });
     opening.addEventListener('click', openEnvelope);
     opening.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); } });
   }

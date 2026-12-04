@@ -47,7 +47,12 @@ a { color: inherit; }
 .e-flap { z-index: 4; transform-origin: 50% 0; }
 .env-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .env-svg.landscape { display: none; }
-@media (min-aspect-ratio: 1/1) { .env-svg.portrait { display: none; } .env-svg.landscape { display: block; } }
+/* 가로 봉투는 넓은 화면에서만: 카카오톡 등 앱 내 브라우저가 열리며 잠깐 높이가 줄어도 휴대폰은 항상 세로 봉투 */
+@media (min-aspect-ratio: 1/1) and (min-width: 700px) { .env-svg.portrait { display: none; } .env-svg.landscape { display: block; } }
+/* 화면 크기가 자리 잡을 때까지 봉투를 숨겼다가 부드럽게 표시 (스크립트가 안 돌면 2.5초 뒤 자동 표시) */
+.opening .stage { opacity: 0; animation: opShow .4s ease 2.5s forwards; }
+.opening.ready .stage { opacity: 1; animation: none; transition: opacity .35s ease; }
+@keyframes opShow { to { opacity: 1; } }
 .op-line1 { font: 26px var(--type); letter-spacing: .2em; fill: var(--char); }
 .op-line2 { font: 52px var(--en); fill: var(--main); }
 .op-hint { font: 22px var(--type); letter-spacing: .26em; fill: var(--char); opacity: 0; transition: opacity .6s ease; }
