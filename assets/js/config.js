@@ -6,7 +6,7 @@
    · 작은따옴표(') 안의 글자만 바꾸고, 쉼표와 괄호는 지우지 마세요.
    ========================================================= */
 window.WEDDING = {
-  groom: { name: '송민우', enName: 'Min Woo', father: '송성훈', mother: '정인란', relation: '장남', phone: '' },
+  groom: { name: '송민우', enName: 'Min Woo', father: '송상훈', mother: '정인란', relation: '장남', phone: '' },
   bride: { name: '한혜린', enName: 'Hye Lin', father: '한충열', mother: '김선자', relation: '장녀', phone: '' },
 
   /* ※ 관리자 페이지의 '청첩장 편집'에서 저장한 값이 있으면 그 값이 이 파일보다 우선합니다. */
