@@ -513,6 +513,10 @@
     const resume = () => { if (resumeAfterVideo) { resumeAfterVideo = false; playBgm(); } };
     v.addEventListener('pause', resume); v.addEventListener('ended', resume);
     v.addEventListener('contextmenu', e => e.preventDefault());
+    // 세로 영상이면 상자도 세로 비율로 (화면 높이를 넘지 않게)
+    v.addEventListener('loadedmetadata', () => {
+      if (v.videoWidth && v.videoHeight) { vb.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`; vb.classList.toggle('portrait', v.videoHeight > v.videoWidth); }
+    });
     v.src = VI.src; vb.appendChild(v);
   } else vb.classList.add('empty');
 
